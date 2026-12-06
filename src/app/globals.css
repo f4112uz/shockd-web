@@ -71,7 +71,7 @@ html[data-theme="dark"] {
 
 html {
   scroll-behavior: smooth;
-  font-family: var(--font-sans), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-primary);
 }
@@ -93,7 +93,7 @@ body {
 
 .font-serif-editorial,
 .font-display-fun {
-  font-family: var(--font-display), 'Bricolage Grotesque', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   letter-spacing: -0.025em;
   line-height: 1.18;
 }
@@ -182,7 +182,7 @@ summary:focus-visible {
   border: 1px solid var(--border-soft);
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  font-family: var(--font-display), 'Bricolage Grotesque', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 0.82rem;
   font-weight: 700;
   text-decoration: none;
@@ -223,7 +223,7 @@ summary:focus-visible {
 .btn-primary {
   background-color: var(--accent-primary);
   color: var(--accent-text);
-  font-family: var(--font-display), 'Bricolage Grotesque', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 700;
   border-radius: 12px;
   padding: 0.65rem 1.3rem;
@@ -245,7 +245,7 @@ summary:focus-visible {
 .btn-secondary {
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  font-family: var(--font-display), 'Bricolage Grotesque', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 600;
   border-radius: 12px;
   padding: 0.65rem 1.15rem;
@@ -388,7 +388,7 @@ summary:focus-visible {
 }
 
 .font-editorial-italic {
-  font-family: var(--font-serif-italic), 'Instrument Serif', Georgia, serif;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-style: italic;
   font-weight: 400;
   color: var(--accent-primary);
@@ -424,7 +424,7 @@ summary:focus-visible {
   display: inline-flex;
   gap: 2.2rem;
   animation: swissTicker 28s linear infinite;
-  font-family: var(--font-display), 'Bricolage Grotesque', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.09em;
