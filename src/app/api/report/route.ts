@@ -7,6 +7,7 @@ import {
   isAllowedPostOrigin,
   isBotHoneypotTriggered,
   readBoundedJson,
+  verifyTurnstileIfConfigured,
 } from "@/lib/security";
 
 export async function POST(req: NextRequest) {
@@ -30,6 +31,17 @@ export async function POST(req: NextRequest) {
   const payload = parsed.data;
   if (isBotHoneypotTriggered(payload)) {
     return NextResponse.json({ ok: true });
+  }
+
+  const turnstileOk = await verifyTurnstileIfConfigured(
+    String(payload.turnstileToken || ""),
+    ip
+  );
+  if (!turnstileOk) {
+    return NextResponse.json(
+      { error: "Verifikasi anti-bot gagal. Silakan muat ulang halaman." },
+      { status: 403 }
+    );
   }
 
   const storyId = stripHtmlTags(String(payload.storyId || "")).slice(0, 80);

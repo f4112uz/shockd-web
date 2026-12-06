@@ -68,7 +68,7 @@ export async function readBoundedJson(
 ): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; status: number; error: string }> {
   try {
     const raw = await req.text();
-    if (raw.length > maxBytes) {
+    if (Buffer.byteLength(raw, "utf8") > maxBytes) {
       return { ok: false, status: 413, error: "Ukuran data terlalu besar." };
     }
     const parsed = JSON.parse(raw);

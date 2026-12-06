@@ -37,8 +37,10 @@ export function checkAndSanitizeText(raw: string): SafetyCheckResult {
   let sanitized = cleaned;
 
   for (const rule of PATTERNS) {
+    rule.regex.lastIndex = 0;
     if (rule.regex.test(cleaned)) {
       reasons.push(rule.label);
+      rule.regex.lastIndex = 0;
       sanitized = sanitized.replace(rule.regex, rule.replacement);
     }
     rule.regex.lastIndex = 0;
