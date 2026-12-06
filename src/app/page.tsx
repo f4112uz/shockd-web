@@ -1,11 +1,5 @@
+import { ShockdApp } from "@/components/ShockdApp";
+
 export default function HomePage() {
-  return (
-    <main style={{ width: "100vw", height: "100vh", overflow: "hidden" }}>
-      <iframe
-        src="/app.html"
-        title="shockd - Panduan Hak PHK & Pemulihan Karier"
-        style={{ width: "100%", height: "100%", border: "none", display: "block" }}
-      />
-    </main>
-  );
+  return <ShockdApp />;
 }

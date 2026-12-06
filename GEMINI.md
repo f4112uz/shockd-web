@@ -4,7 +4,9 @@
 **shockd** is a bilingual (ID | EN), dark/light-mode Indonesian post-layoff survival and career recovery web platform engineered for a Rp0/month free-tier stack (Next.js 15 + TypeScript + Supabase + Vercel).
 
 ## Stack & Repository Layout
-- `public/app.html`: Complete self-contained frontend SPA (served via `src/app/page.tsx`) with hybrid Kinetic Editorial UI, dark/light theme, and ID/EN i18n.
+- `src/app/page.tsx` & `src/components/ShockdApp.tsx`: Native Next.js App Router React frontend with hybrid Kinetic Editorial UI, dark/light theme, and ID/EN i18n.
+- `src/components/sections/` & `src/components/modals/`: Modular section views and modal forms (`BerandaSection`, `KalkulatorSection`, `RunwaySection`, `KamusHrSection`, `CvAtsSection`, `PanduanSection`, `CeritaSection`, `LokerSection`, `TalentPoolSection`, `HukumSection`, `GuidelinesSection`, `UuNakerSection`, `WaitlistSection`).
+- `src/context/ShockdContext.tsx`, `src/data/content.ts`, `src/data/i18n.ts`, `src/types/shockd.ts`: Shared state, domain rules/content, bilingual translations, and TypeScript models.
 - `public/logo-shockd.png`: Official shockd logo.
 - `src/app/api/spill/route.ts`: Anonymous story publishing (`POST` instant-publish with post-moderation, `GET` public whitelist without `submitter_email`).
 - `src/app/api/jobs/route.ts`: Internal referral job board (`Loker Jalur Orang Dalem`).
