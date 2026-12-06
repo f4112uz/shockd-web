@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
+import { pageToPath } from "@/lib/routes";
 import type { PageId } from "@/types/shockd";
 
 interface NavPillDef {
@@ -113,7 +114,7 @@ export function Header() {
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5">
             <a
-              href="#beranda"
+              href="/"
               onClick={(e) => handleNav(e, "beranda")}
               className="inline-flex items-center gap-3"
               style={{ textDecoration: "none" }}
@@ -191,7 +192,7 @@ export function Header() {
             </button>
 
             <a
-              href="#guidelines"
+              href="/guidelines"
               onClick={(e) => handleNav(e, "guidelines")}
               className="btn-secondary tap-target text-xs"
               style={{ minHeight: "36px", padding: "0.25rem 0.7rem" }}
@@ -200,7 +201,7 @@ export function Header() {
             </a>
 
             <a
-              href="#talent-pool"
+              href="/talent-pool"
               onClick={(e) => handleNav(e, "talent-pool")}
               className="btn-primary tap-target text-xs"
               style={{ minHeight: "36px", padding: "0.25rem 0.85rem" }}
@@ -233,7 +234,7 @@ export function Header() {
             return (
               <a
                 key={pill.target}
-                href={`#${pill.target}`}
+                href={pageToPath(pill.target)}
                 onClick={(e) => handleNav(e, pill.target)}
                 aria-current={isActive ? "page" : undefined}
                 className={`cat-nav-pill ${isActive ? "active-page-pill" : ""}`}

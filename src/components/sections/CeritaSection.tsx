@@ -135,7 +135,7 @@ export function CeritaSection() {
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href="#guidelines"
+            href="/guidelines"
             onClick={(e) => {
               e.preventDefault();
               switchPage("guidelines");
@@ -390,7 +390,7 @@ export function CeritaSection() {
 
       <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: "var(--border-soft)" }}>
         <a
-          href="#panduan"
+          href="/panduan"
           onClick={(e) => {
             e.preventDefault();
             switchPage("panduan");
@@ -400,7 +400,7 @@ export function CeritaSection() {
           {t.btnPrevPanduan}
         </a>
         <a
-          href="#loker"
+          href="/loker"
           onClick={(e) => {
             e.preventDefault();
             switchPage("loker");

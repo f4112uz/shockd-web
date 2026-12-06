@@ -97,7 +97,7 @@ export function KalkulatorSection() {
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href="#kalkulator"
+            href="/kalkulator"
             onClick={(e) => {
               e.preventDefault();
               switchPage("kalkulator");
@@ -108,7 +108,7 @@ export function KalkulatorSection() {
             {t.p1CalcActive}
           </a>
           <a
-            href="#runway"
+            href="/runway"
             onClick={(e) => {
               e.preventDefault();
               switchPage("runway");
@@ -542,7 +542,7 @@ export function KalkulatorSection() {
 
       <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: "var(--border-soft)" }}>
         <a
-          href="#beranda"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             switchPage("beranda");
@@ -552,7 +552,7 @@ export function KalkulatorSection() {
           {t.btnBackHomeShort}
         </a>
         <a
-          href="#runway"
+          href="/runway"
           onClick={(e) => {
             e.preventDefault();
             switchPage("runway");

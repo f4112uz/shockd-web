@@ -196,7 +196,7 @@ export function UuNakerSection() {
 
       <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: "var(--border-soft)" }}>
         <a
-          href="#guidelines"
+          href="/guidelines"
           onClick={(e) => {
             e.preventDefault();
             switchPage("guidelines");
@@ -206,7 +206,7 @@ export function UuNakerSection() {
           {t.btnPrevGuidelines}
         </a>
         <a
-          href="#hukum"
+          href="/hukum"
           onClick={(e) => {
             e.preventDefault();
             switchPage("hukum");

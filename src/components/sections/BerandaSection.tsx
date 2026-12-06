@@ -1,11 +1,89 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
 import type { PageId } from "@/types/shockd";
 
 export function BerandaSection() {
   const { lang, t, switchPage } = useShockd();
+
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+
+  const trustPillars =
+    lang === "en"
+      ? [
+          {
+            badge: "LOCAL-FIRST TOOLS",
+            title: "Salary & CV stay in your browser",
+            desc: "Severance calculator, runway gauge, bipartite letters, and CV ATS export run 100% locally. Salary numbers never leave your device.",
+          },
+          {
+            badge: "ANTI-DOXING FILTER",
+            title: "Safe anonymous Spill & Job Board",
+            desc: "Community posts strip company names, personal names, and job-scam phrases automatically, backed by community flagging.",
+          },
+          {
+            badge: "ZERO EMAIL EXPOSURE",
+            title: "Private member identity",
+            desc: "Member email stays hidden for moderation and rate limiting only, and is never returned in any public feed or API payload.",
+          },
+        ]
+      : [
+          {
+            badge: "PROSES DI BROWSER",
+            title: "Gaji & CV tetap di perangkat kamu",
+            desc: "Kalkulator pesangon, simulasi tabungan, surat bipartit, dan ekspor CV ATS berjalan 100% di browser tanpa mengirim nominal gaji ke server.",
+          },
+          {
+            badge: "FILTER ANTI-DOXING",
+            title: "Spill & Loker aman dari UU ITE",
+            desc: "Setiap cerita dan loker disaring otomatis dari nama PT spesifik, nama individu, dan indikasi pungutan scam, plus tombol lapor komunitas.",
+          },
+          {
+            badge: "TANPA EKSPOS EMAIL",
+            title: "Privasi identitas terjaga",
+            desc: "Email member disimpan terpisah khusus untuk moderasi dan tidak pernah muncul di halaman publik maupun respons API mana pun.",
+          },
+        ];
+
+  const faqItems =
+    lang === "en"
+      ? [
+          {
+            q: "Is shockd completely free, and is my salary data saved?",
+            a: "Yes, 100% free with no account wall for tools. The severance calculator, savings runway, bipartite letter generator, and ATS CV builder execute directly in your browser memory without storing salary numbers on our servers.",
+          },
+          {
+            q: "Does the calculator apply to contract workers (PKWT) too?",
+            a: "Yes. You can switch between PKWTT (permanent) and PKWT (contract) inside the calculator to estimate both statutory end-of-contract compensation and remaining-period rules under PP No. 35/2021.",
+          },
+          {
+            q: "Why should I not sign a voluntary resignation letter during layoffs?",
+            a: "Signing a voluntary resignation forfeits statutory severance multipliers (UP + UPMK) and blocks eligibility for JKP BPJS Ketenagakerjaan (60% salary cash benefit for up to 6 months). Ask for a formal termination letter or Mutual Agreement (PB).",
+          },
+          {
+            q: "How are anonymous stories in Spill aja! moderated?",
+            a: "Only anonymous aliases appear publicly. An automated anti-doxing filter masks real company and personal names, and any risky post can be reported directly by community members.",
+          },
+        ]
+      : [
+          {
+            q: "Apakah semua fitur shockd gratis, dan apakah data gajiku disimpan?",
+            a: "Ya, 100% gratis dan alat bantu langsung bisa dipakai tanpa login. Kalkulator pesangon, runway tabungan, generator surat bipartit, dan CV ATS diproses penuh di browser kamu sehingga nominal gaji tidak pernah dikirim ke server.",
+          },
+          {
+            q: "Apakah kalkulator bisa dipakai untuk karyawan kontrak (PKWT)?",
+            a: "Bisa. Di halaman Kalkulator kamu bisa memilih status PKWTT (karyawan tetap) atau PKWT (kontrak) untuk menghitung estimasi kompensasi masa kerja maupun sisa kontrak sesuai PP No. 35/2021.",
+          },
+          {
+            q: "Kenapa tidak boleh langsung tanda tangan surat resign sukarela?",
+            a: "Mengajukan resign sukarela menggugurkan hak uang pesangon (UP & UPMK) sekaligus menggagalkan klaim tunai JKP BPJS Ketenagakerjaan (60% gaji selama maksimal 6 bulan). Minta Surat PHK resmi atau Perjanjian Bersama (PB).",
+          },
+          {
+            q: "Bagaimana keamanan cerita anonim di Spill aja! dijaga?",
+            a: "Hanya username samaran yang tampil ke publik. Sistem otomatis menyaring nama PT, nama individu, serta frasa berisiko doxing atau pungutan loker palsu, dan komunitas bisa melaporkan postingan bermasalah kapan saja.",
+          },
+        ];
 
   const handleNav = (e: React.MouseEvent, target: PageId) => {
     e.preventDefault();
@@ -194,14 +272,14 @@ export function BerandaSection() {
               {t.heroSubtitle}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#kalkulator" onClick={(e) => handleNav(e, "kalkulator")} className="btn-primary tap-target">
+              <a href="/kalkulator" onClick={(e) => handleNav(e, "kalkulator")} className="btn-primary tap-target">
                 <span>{t.heroCtaCalc}</span>
               </a>
-              <a href="#cv-ats" onClick={(e) => handleNav(e, "cv-ats")} className="btn-secondary tap-target">
+              <a href="/cv-ats" onClick={(e) => handleNav(e, "cv-ats")} className="btn-secondary tap-target">
                 <span>{t.heroCtaCv}</span>
               </a>
               <a
-                href="#panduan"
+                href="/panduan"
                 onClick={(e) => handleNav(e, "panduan")}
                 className="text-xs font-extrabold underline ml-1"
                 style={{ color: "var(--accent-primary)" }}
@@ -327,6 +405,88 @@ export function BerandaSection() {
               </span>
             </button>
           ))}
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <div className="editorial-rule flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-serif-editorial text-2xl md:text-3xl font-extrabold">
+              {lang === "en" ? "How shockd Protects Your Privacy" : "Cara shockd Menjaga Privasimu"}
+            </h2>
+            <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
+              {lang === "en"
+                ? "Built so you can check numbers and prepare documents safely before talking to HR."
+                : "Dirancang supaya kamu bisa hitung hak dan siapkan dokumen dengan tenang sebelum negosiasi dengan HR."}
+            </p>
+          </div>
+          <span className="badge-verified">{lang === "en" ? "PRIVACY FIRST" : "PRIVASI TERJAGA"}</span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {trustPillars.map((pillar) => (
+            <div key={pillar.badge} className="surface-card p-5 space-y-2">
+              <span className="meta-caps" style={{ color: "var(--accent-primary)" }}>
+                {pillar.badge}
+              </span>
+              <h3 className="font-display-fun text-lg font-extrabold">{pillar.title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                {pillar.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="surface-card p-6 md:p-8 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-serif-editorial text-2xl md:text-3xl font-extrabold">
+              {lang === "en" ? "Quick Answers (FAQ)" : "Pertanyaan yang Sering Muncul (FAQ)"}
+            </h2>
+            <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
+              {lang === "en"
+                ? "Common doubts before calculating severance or sharing anonymously."
+                : "Hal-hal penting yang sering ditanyakan sebelum mulai hitung hak atau berbagi cerita."}
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-2.5">
+          {faqItems.map((item, idx) => {
+            const isOpen = openFaqIdx === idx;
+            return (
+              <div
+                key={item.q}
+                className="surface-muted overflow-hidden"
+                style={{ borderColor: isOpen ? "var(--accent-primary)" : "var(--border-soft)" }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 font-display-fun font-extrabold text-sm md:text-base tap-target"
+                >
+                  <span>{item.q}</span>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-base font-extrabold"
+                    style={{ color: "var(--accent-primary)" }}
+                  >
+                    {isOpen ? "-" : "+"}
+                  </span>
+                </button>
+                {isOpen && (
+                  <div
+                    className="px-4 pb-4 pt-1 text-sm leading-relaxed border-t"
+                    style={{ color: "var(--text-secondary)", borderColor: "var(--border-soft)" }}
+                  >
+                    {item.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -126,7 +126,7 @@ export function PanduanSection() {
 
       <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: "var(--border-soft)" }}>
         <a
-          href="#cv-ats"
+          href="/cv-ats"
           onClick={(e) => {
             e.preventDefault();
             switchPage("cv-ats");
@@ -136,7 +136,7 @@ export function PanduanSection() {
           {t.btnPrevCv}
         </a>
         <a
-          href="#loker"
+          href="/loker"
           onClick={(e) => {
             e.preventDefault();
             switchPage("loker");

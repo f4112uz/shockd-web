@@ -1,8 +1,10 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { INITIAL_JOBS, INITIAL_STORIES, INITIAL_TALENTS } from "@/data/content";
 import { I18N, PAGE_TITLES } from "@/data/i18n";
+import { pageToPath, pathToPage, VALID_PAGE_IDS } from "@/lib/routes";
 import type {
   GatedModalTarget,
   JobDetailModalData,
@@ -16,22 +18,6 @@ import type {
   TalentPrefill,
   Theme,
 } from "@/types/shockd";
-
-const VALID_PAGES = new Set<PageId>([
-  "beranda",
-  "kalkulator",
-  "runway",
-  "kamus-hr",
-  "cv-ats",
-  "panduan",
-  "komunitas-waitlist",
-  "cerita",
-  "loker",
-  "talent-pool",
-  "hukum",
-  "guidelines",
-  "uu-naker",
-]);
 
 interface ShockdContextValue {
   lang: Lang;
@@ -77,9 +63,12 @@ interface ShockdContextValue {
 const ShockdContext = createContext<ShockdContextValue | null>(null);
 
 export function ShockdProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const activePage = pathToPage(pathname);
+
   const [lang, setLangState] = useState<Lang>("id");
   const [theme, setTheme] = useState<Theme>("light");
-  const [activePage, setActivePage] = useState<PageId>("beranda");
   const [spillUser, setSpillUser] = useState<SpillUser | null>(null);
   const [stories, setStories] = useState<StoryItem[]>(INITIAL_STORIES);
   const [jobs, setJobs] = useState<JobItem[]>(INITIAL_JOBS);
@@ -115,14 +104,15 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
       // Ignore storage errors
     }
 
-    const syncHash = () => {
+    const syncLegacyHash = () => {
+      if (window.location.pathname !== "/") return;
       const hash = window.location.hash.replace(/^#/, "") as PageId;
-      if (VALID_PAGES.has(hash)) {
-        setActivePage(hash);
+      if (hash && hash !== "beranda" && VALID_PAGE_IDS.has(hash)) {
+        router.replace(pageToPath(hash));
       }
     };
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
+    syncLegacyHash();
+    window.addEventListener("hashchange", syncLegacyHash);
 
     Promise.allSettled([
       fetch("/api/spill").then((r) => (r.ok ? r.json() : null)),
@@ -181,8 +171,8 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
       }
     });
 
-    return () => window.removeEventListener("hashchange", syncHash);
-  }, []);
+    return () => window.removeEventListener("hashchange", syncLegacyHash);
+  }, [router]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -209,16 +199,19 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   }, []);
 
-  const switchPage = useCallback((page: PageId) => {
-    if (!VALID_PAGES.has(page)) return;
-    setActivePage(page);
-    if (typeof window !== "undefined") {
-      if (window.location.hash !== `#${page}`) {
-        window.history.pushState(null, "", `#${page}`);
+  const switchPage = useCallback(
+    (page: PageId) => {
+      if (!VALID_PAGE_IDS.has(page)) return;
+      const targetPath = pageToPath(page);
+      if (pathname !== targetPath) {
+        router.push(targetPath);
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  }, []);
+      if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    },
+    [pathname, router]
+  );
 
   const saveSpillUser = useCallback((user: SpillUser) => {
     setSpillUser(user);

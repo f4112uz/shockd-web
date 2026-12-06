@@ -56,7 +56,7 @@ export function Footer() {
             {t.footerLink3}
           </a>
           <a
-            href="#guidelines"
+            href="/guidelines"
             onClick={(e) => {
               e.preventDefault();
               switchPage("guidelines");
@@ -66,7 +66,7 @@ export function Footer() {
             {t.btnGuidelines}
           </a>
           <a
-            href="#uu-naker"
+            href="/uu-naker"
             onClick={(e) => {
               e.preventDefault();
               switchPage("uu-naker");

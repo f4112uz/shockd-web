@@ -38,7 +38,7 @@ export function TalentPoolSection() {
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href="#loker"
+            href="/loker"
             onClick={(e) => {
               e.preventDefault();
               switchPage("loker");
@@ -49,7 +49,7 @@ export function TalentPoolSection() {
             {t.p4LokerBack}
           </a>
           <a
-            href="#talent-pool"
+            href="/talent-pool"
             onClick={(e) => {
               e.preventDefault();
               switchPage("talent-pool");
@@ -179,7 +179,7 @@ export function TalentPoolSection() {
 
       <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: "var(--border-soft)" }}>
         <a
-          href="#loker"
+          href="/loker"
           onClick={(e) => {
             e.preventDefault();
             switchPage("loker");
@@ -189,7 +189,7 @@ export function TalentPoolSection() {
           {isEn ? "Previous: Referral Jobs" : "Sebelumnya: Loker Orang Dalem"}
         </a>
         <a
-          href="#hukum"
+          href="/hukum"
           onClick={(e) => {
             e.preventDefault();
             switchPage("hukum");

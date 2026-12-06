@@ -38,7 +38,7 @@ export function LokerSection() {
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href="#loker"
+            href="/loker"
             onClick={(e) => {
               e.preventDefault();
               switchPage("loker");
@@ -49,7 +49,7 @@ export function LokerSection() {
             {t.p4LokerActive}
           </a>
           <a
-            href="#talent-pool"
+            href="/talent-pool"
             onClick={(e) => {
               e.preventDefault();
               switchPage("talent-pool");
@@ -88,7 +88,7 @@ export function LokerSection() {
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href="#guidelines"
+            href="/guidelines"
             onClick={(e) => {
               e.preventDefault();
               switchPage("guidelines");
@@ -207,7 +207,7 @@ export function LokerSection() {
 
       <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: "var(--border-soft)" }}>
         <a
-          href="#cerita"
+          href="/cerita"
           onClick={(e) => {
             e.preventDefault();
             switchPage("cerita");
@@ -217,7 +217,7 @@ export function LokerSection() {
           {isEn ? "Previous: Spill aja!" : "Sebelumnya: Spill aja!"}
         </a>
         <a
-          href="#talent-pool"
+          href="/talent-pool"
           onClick={(e) => {
             e.preventDefault();
             switchPage("talent-pool");

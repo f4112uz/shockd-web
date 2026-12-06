@@ -12,7 +12,7 @@ export function BreadcrumbBar() {
       <div className="surface-muted px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 font-bold">
           <a
-            href="#beranda"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               switchPage("beranda");

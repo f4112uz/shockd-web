@@ -160,7 +160,7 @@ export function GuidelinesSection() {
 
       <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: "var(--border-soft)" }}>
         <a
-          href="#hukum"
+          href="/hukum"
           onClick={(e) => {
             e.preventDefault();
             switchPage("hukum");
@@ -170,7 +170,7 @@ export function GuidelinesSection() {
           {t.btnPrevLegal}
         </a>
         <a
-          href="#beranda"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             switchPage("beranda");

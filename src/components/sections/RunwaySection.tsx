@@ -51,7 +51,7 @@ export function RunwaySection() {
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href="#kalkulator"
+            href="/kalkulator"
             onClick={(e) => {
               e.preventDefault();
               switchPage("kalkulator");
@@ -62,7 +62,7 @@ export function RunwaySection() {
             {t.p1CalcBack}
           </a>
           <a
-            href="#runway"
+            href="/runway"
             onClick={(e) => {
               e.preventDefault();
               switchPage("runway");
@@ -249,7 +249,7 @@ export function RunwaySection() {
 
       <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: "var(--border-soft)" }}>
         <a
-          href="#kalkulator"
+          href="/kalkulator"
           onClick={(e) => {
             e.preventDefault();
             switchPage("kalkulator");
@@ -259,7 +259,7 @@ export function RunwaySection() {
           {t.btnPrevCalc}
         </a>
         <a
-          href="#kamus-hr"
+          href="/kamus-hr"
           onClick={(e) => {
             e.preventDefault();
             switchPage("kamus-hr");

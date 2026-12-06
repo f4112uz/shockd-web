@@ -431,7 +431,7 @@ export function CvAtsSection() {
 
       <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: "var(--border-soft)" }}>
         <a
-          href="#kamus-hr"
+          href="/kamus-hr"
           onClick={(e) => {
             e.preventDefault();
             switchPage("kamus-hr");
@@ -441,7 +441,7 @@ export function CvAtsSection() {
           {t.btnPrevKamus}
         </a>
         <a
-          href="#panduan"
+          href="/panduan"
           onClick={(e) => {
             e.preventDefault();
             switchPage("panduan");

@@ -222,7 +222,7 @@ export function HukumSection() {
 
       <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: "var(--border-soft)" }}>
         <a
-          href="#kamus-hr"
+          href="/kamus-hr"
           onClick={(e) => {
             e.preventDefault();
             switchPage("kamus-hr");
@@ -232,7 +232,7 @@ export function HukumSection() {
           {t.btnPrevKamus}
         </a>
         <a
-          href="#guidelines"
+          href="/guidelines"
           onClick={(e) => {
             e.preventDefault();
             switchPage("guidelines");

@@ -117,7 +117,7 @@ export function KamusHrSection() {
 
       <div className="flex justify-between items-center pt-4 border-t" style={{ borderColor: "var(--border-soft)" }}>
         <a
-          href="#runway"
+          href="/runway"
           onClick={(e) => {
             e.preventDefault();
             switchPage("runway");
@@ -127,7 +127,7 @@ export function KamusHrSection() {
           {t.btnPrevRunway}
         </a>
         <a
-          href="#cv-ats"
+          href="/cv-ats"
           onClick={(e) => {
             e.preventDefault();
             switchPage("cv-ats");
