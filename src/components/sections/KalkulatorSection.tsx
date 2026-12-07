@@ -70,7 +70,7 @@ export function KalkulatorSection() {
   const offerPct = totalHak > 0 ? Math.min(100, Math.round((cleanOffer / totalHak) * 100)) : 0;
 
   const handleCopy = async () => {
-    const summaryText = `Simulasi Hak Normatif PHK (shockd.id)\nStatus: ${calcMode}\nDasar Hukum: ${pasalBadgeText}\nTotal Estimasi Hak Normatif: ${formatRupiah(totalHak)}\nEstimasi Manfaat JKP BPJS: ${jkpDisplayText}`;
+    const summaryText = `Simulasi Hak Normatif PHK (shockd.vercel.app)\nStatus: ${calcMode}\nDasar Hukum: ${pasalBadgeText}\nTotal Estimasi Hak Normatif: ${formatRupiah(totalHak)}\nEstimasi Manfaat JKP BPJS: ${jkpDisplayText}`;
     await copyToClipboard(summaryText);
     setCopyFeedback(true);
     setTimeout(() => setCopyFeedback(false), 3500);

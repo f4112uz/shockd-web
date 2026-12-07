@@ -108,7 +108,15 @@ export function StoryModal() {
   };
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+    <div
+      className="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="storyModalTitle"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) setActiveFormModal(null);
+      }}
+    >
       <div className="surface-card p-6 w-full max-w-lg space-y-4 my-6">
         <div className="flex items-center justify-between gap-2">
           <h2 id="storyModalTitle" className="font-serif-editorial text-2xl font-extrabold">

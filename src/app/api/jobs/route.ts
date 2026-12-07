@@ -61,11 +61,11 @@ export async function POST(req: NextRequest) {
   }
 
   const email = stripHtmlTags(String(payload.email || "")).toLowerCase().slice(0, 120);
-  const title = stripHtmlTags(String(payload.title || "")).slice(0, 120);
+  const rawTitle = stripHtmlTags(String(payload.title || "")).slice(0, 120);
   const company = stripHtmlTags(String(payload.company || "")).slice(0, 120);
   const dept = stripHtmlTags(String(payload.dept || "Teknologi & Data")).slice(0, 60);
-  const location = stripHtmlTags(String(payload.location || "")).slice(0, 100);
-  const referrer = stripHtmlTags(String(payload.referrer || "")).slice(0, 80);
+  const rawLocation = stripHtmlTags(String(payload.location || "")).slice(0, 100);
+  const rawReferrer = stripHtmlTags(String(payload.referrer || "")).slice(0, 80);
   const rawNotes = stripHtmlTags(String(payload.notes || "")).slice(0, 1500);
 
   if (!EMAIL_RE.test(email)) {
@@ -74,11 +74,17 @@ export async function POST(req: NextRequest) {
       { status: 400 }
     );
   }
-  if (!title || !company || !location || !referrer || rawNotes.length < 10) {
+  if (!rawTitle || !company || !rawLocation || !rawReferrer || rawNotes.length < 10) {
     return NextResponse.json({ error: "Lengkapi seluruh data lowongan terlebih dahulu." }, { status: 400 });
   }
 
+  const titleCheck = checkAndSanitizeText(rawTitle);
+  const locationCheck = checkAndSanitizeText(rawLocation);
+  const referrerCheck = checkAndSanitizeText(rawReferrer);
   const notesCheck = checkAndSanitizeText(rawNotes);
+  const allReasons = Array.from(
+    new Set([...titleCheck.reasons, ...locationCheck.reasons, ...referrerCheck.reasons, ...notesCheck.reasons])
+  );
 
   try {
     const supabase = getAdminSupabase();
@@ -86,14 +92,15 @@ export async function POST(req: NextRequest) {
       .from("jobs")
       .insert({
         submitter_email: email,
-        title,
+        title: titleCheck.sanitized,
         company,
         dept,
-        location,
-        referrer_alias: referrer,
+        location: locationCheck.sanitized,
+        referrer_alias: referrerCheck.sanitized,
         notes: notesCheck.sanitized,
         status: "approved",
-        moderation_note: notesCheck.safe ? "Auto-published (post-moderation)" : "Auto-masked: " + notesCheck.reasons.join("; "),
+        moderation_note:
+          allReasons.length === 0 ? "Auto-published (post-moderation)" : "Auto-masked: " + allReasons.join("; "),
       })
       .select("id, title, company, dept, location, referrer_alias, notes, status")
       .single();

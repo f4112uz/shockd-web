@@ -121,7 +121,15 @@ export function TalentModal() {
   };
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="talentModalTitle">
+    <div
+      className="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="talentModalTitle"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) setActiveFormModal(null);
+      }}
+    >
       <div className="surface-card p-6 w-full max-w-lg space-y-4 my-6">
         <div className="flex items-center justify-between">
           <h2 id="talentModalTitle" className="font-serif-editorial text-2xl font-extrabold">

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
 import { copyToClipboard, HR_DECODER_ITEMS } from "@/data/content";
+import { pageToPath } from "@/lib/routes";
 import type { PageId } from "@/types/shockd";
 
 export function KamusHrSection() {
@@ -37,7 +38,7 @@ export function KamusHrSection() {
           {navSubPills.map((p) => (
             <a
               key={p.id}
-              href={`#${p.id}`}
+              href={pageToPath(p.id)}
               onClick={(e) => {
                 e.preventDefault();
                 switchPage(p.id);

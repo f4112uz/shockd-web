@@ -8,10 +8,12 @@ interface RateEntry {
 const rateStore = new Map<string, RateEntry>();
 
 export function getClientIp(req: NextRequest): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
+  const vercelFwd = req.headers.get("x-vercel-forwarded-for");
+  if (vercelFwd) return vercelFwd.split(",")[0].trim();
   const realIp = req.headers.get("x-real-ip");
   if (realIp) return realIp.trim();
+  const fwd = req.headers.get("x-forwarded-for");
+  if (fwd) return fwd.split(",")[0].trim();
   return "unknown-ip";
 }
 
@@ -66,6 +68,11 @@ export async function readBoundedJson(
   req: NextRequest,
   maxBytes: number
 ): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; status: number; error: string }> {
+  const contentLength = Number(req.headers.get("content-length") || "0");
+  if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+    return { ok: false, status: 413, error: "Ukuran data terlalu besar." };
+  }
+
   try {
     const raw = await req.text();
     if (Buffer.byteLength(raw, "utf8") > maxBytes) {

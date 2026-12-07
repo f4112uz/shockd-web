@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
 import { copyToClipboard } from "@/data/content";
+import { pageToPath } from "@/lib/routes";
 import type { PageId } from "@/types/shockd";
 
 export function HukumSection() {
@@ -34,23 +35,41 @@ export function HukumSection() {
     }
     setFormError(false);
 
-    const draft = [
-      "DOKUMEN RINGKASAN KRONOLOGI PERSELISIHAN HUBUNGAN INDUSTRIAL (PERSIAPAN BIPARTIT)",
-      "Diracik lewat: shockd.id",
-      "====================================================================",
-      `1. Tanggal Dipanggil HR / Kejadian   : ${tanggal}`,
-      `2. Pihak Perusahaan (Inisial/Sektor) : ${perusahaan.trim()}`,
-      `3. Pokok Masalah Utama               : ${kategori}`,
-      "",
-      "4. Kronologi Singkat & Posisi Pekerja:",
-      kronologi.trim(),
-      "",
-      "5. Senjata Pasal & Payung Hukum (UU Cipta Kerja & PP Nomor 35 Tahun 2021):",
-      "- Pasal 37 PP 35/2021: Pemberitahuan PHK wajib disampaikan tertulis paling lambat 14 hari kerja sebelum PHK.",
-      "- Pasal 39 PP 35/2021: Apabila pekerja menolak PHK atau belum sepakat soal angka pesangon, wajib ditempuh perundingan Bipartit.",
-      "- Pasal 40 PP 35/2021: Kewajiban mutlak pembayaran Uang Pesangon (UP), Uang Penghargaan Masa Kerja (UPMK), dan Uang Penggantian Hak (UPH).",
-      "- Syarat Klaim JKP BPJS Ketenagakerjaan: Membutuhkan bukti PHK resmi beserta tanda terima laporan PHK dari Disnaker atau Akta Perjanjian Bersama.",
-    ].join("\n");
+    const draft = isEn
+      ? [
+          "INDUSTRIAL RELATIONS DISPUTE CHRONOLOGY SUMMARY (BIPARTITE PREPARATION)",
+          "Generated via: shockd.vercel.app",
+          "====================================================================",
+          `1. Date Called by HR / Incident      : ${tanggal}`,
+          `2. Company (Initials / Industry)     : ${perusahaan.trim()}`,
+          `3. Core Issue                        : ${kategori}`,
+          "",
+          "4. Brief Chronology & Employee Position:",
+          kronologi.trim(),
+          "",
+          "5. Legal Basis (Job Creation Law & Gov. Reg. PP No. 35/2021):",
+          "- Art. 37 PP 35/2021: Written termination notice must be delivered at least 14 business days before termination.",
+          "- Art. 39 PP 35/2021: If the worker rejects termination or disagrees on severance, Bipartite negotiation is mandatory.",
+          "- Art. 40 PP 35/2021: Mandatory payment of Severance Pay (UP), Tenure Reward (UPMK), and Compensation of Rights (UPH).",
+          "- JKP BPJS Ketenagakerjaan Claim: Requires official proof of termination plus Disnaker report receipt or Mutual Agreement.",
+        ].join("\n")
+      : [
+          "DOKUMEN RINGKASAN KRONOLOGI PERSELISIHAN HUBUNGAN INDUSTRIAL (PERSIAPAN BIPARTIT)",
+          "Diracik lewat: shockd.vercel.app",
+          "====================================================================",
+          `1. Tanggal Dipanggil HR / Kejadian   : ${tanggal}`,
+          `2. Pihak Perusahaan (Inisial/Sektor) : ${perusahaan.trim()}`,
+          `3. Pokok Masalah Utama               : ${kategori}`,
+          "",
+          "4. Kronologi Singkat & Posisi Pekerja:",
+          kronologi.trim(),
+          "",
+          "5. Senjata Pasal & Payung Hukum (UU Cipta Kerja & PP Nomor 35 Tahun 2021):",
+          "- Pasal 37 PP 35/2021: Pemberitahuan PHK wajib disampaikan tertulis paling lambat 14 hari kerja sebelum PHK.",
+          "- Pasal 39 PP 35/2021: Apabila pekerja menolak PHK atau belum sepakat soal angka pesangon, wajib ditempuh perundingan Bipartit.",
+          "- Pasal 40 PP 35/2021: Kewajiban mutlak pembayaran Uang Pesangon (UP), Uang Penghargaan Masa Kerja (UPMK), dan Uang Penggantian Hak (UPH).",
+          "- Syarat Klaim JKP BPJS Ketenagakerjaan: Membutuhkan bukti PHK resmi beserta tanda terima laporan PHK dari Disnaker atau Akta Perjanjian Bersama.",
+        ].join("\n");
 
     setGeneratedDraft(draft);
   };
@@ -71,7 +90,7 @@ export function HukumSection() {
           {navSubPills.map((p) => (
             <a
               key={p.id}
-              href={`#${p.id}`}
+              href={pageToPath(p.id)}
               onClick={(e) => {
                 e.preventDefault();
                 switchPage(p.id);

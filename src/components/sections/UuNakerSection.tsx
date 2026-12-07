@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
 import { copyToClipboard, LABOR_LAW_ARTICLES } from "@/data/content";
+import { pageToPath } from "@/lib/routes";
 import type { PageId } from "@/types/shockd";
 
 export function UuNakerSection() {
@@ -53,7 +54,7 @@ export function UuNakerSection() {
           {navSubPills.map((p) => (
             <a
               key={p.id}
-              href={`#${p.id}`}
+              href={pageToPath(p.id)}
               onClick={(e) => {
                 e.preventDefault();
                 switchPage(p.id);

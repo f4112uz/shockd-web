@@ -62,11 +62,11 @@ export async function POST(req: NextRequest) {
   }
 
   const email = stripHtmlTags(String(payload.email || "")).toLowerCase().slice(0, 120);
-  const name = stripHtmlTags(String(payload.name || "")).slice(0, 80);
-  const role = stripHtmlTags(String(payload.role || "")).slice(0, 120);
+  const rawName = stripHtmlTags(String(payload.name || "")).slice(0, 80);
+  const rawRole = stripHtmlTags(String(payload.role || "")).slice(0, 120);
   const dept = stripHtmlTags(String(payload.dept || "Teknologi & Data")).slice(0, 60);
-  const pref = stripHtmlTags(String(payload.pref || "")).slice(0, 100);
-  const skills = stripHtmlTags(String(payload.skills || "")).slice(0, 240);
+  const rawPref = stripHtmlTags(String(payload.pref || "")).slice(0, 100);
+  const rawSkills = stripHtmlTags(String(payload.skills || "")).slice(0, 240);
   const rawBio = stripHtmlTags(String(payload.bio || "")).slice(0, 1000);
 
   if (!EMAIL_RE.test(email)) {
@@ -75,11 +75,24 @@ export async function POST(req: NextRequest) {
       { status: 400 }
     );
   }
-  if (!name || !role || !pref || !skills || rawBio.length < 15) {
+  if (!rawName || !rawRole || !rawPref || !rawSkills || rawBio.length < 15) {
     return NextResponse.json({ error: "Lengkapi seluruh kolom profil kandidat terlebih dahulu." }, { status: 400 });
   }
 
+  const nameCheck = checkAndSanitizeText(rawName);
+  const roleCheck = checkAndSanitizeText(rawRole);
+  const prefCheck = checkAndSanitizeText(rawPref);
+  const skillsCheck = checkAndSanitizeText(rawSkills);
   const bioCheck = checkAndSanitizeText(rawBio);
+  const allReasons = Array.from(
+    new Set([
+      ...nameCheck.reasons,
+      ...roleCheck.reasons,
+      ...prefCheck.reasons,
+      ...skillsCheck.reasons,
+      ...bioCheck.reasons,
+    ])
+  );
 
   try {
     const supabase = getAdminSupabase();
@@ -87,14 +100,15 @@ export async function POST(req: NextRequest) {
       .from("talents")
       .insert({
         submitter_email: email,
-        candidate_alias: name,
-        role_title: role,
+        candidate_alias: nameCheck.sanitized,
+        role_title: roleCheck.sanitized,
         dept,
-        work_pref: pref,
-        skills,
+        work_pref: prefCheck.sanitized,
+        skills: skillsCheck.sanitized,
         bio: bioCheck.sanitized,
         status: "approved",
-        moderation_note: bioCheck.safe ? "Auto-published (post-moderation)" : "Auto-masked: " + bioCheck.reasons.join("; "),
+        moderation_note:
+          allReasons.length === 0 ? "Auto-published (post-moderation)" : "Auto-masked: " + allReasons.join("; "),
       })
       .select("id, candidate_alias, role_title, dept, work_pref, skills, bio, status")
       .single();

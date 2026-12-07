@@ -1,9 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
 import { INITIAL_CHECKLIST_ITEMS } from "@/data/content";
+import { pageToPath } from "@/lib/routes";
 import type { ChecklistItem, PageId } from "@/types/shockd";
+
+const CHECKLIST_STORAGE_KEY = "shockd_checklist_done";
 
 export function PanduanSection() {
   const { lang, t, switchPage } = useShockd();
@@ -11,12 +14,38 @@ export function PanduanSection() {
 
   const [items, setItems] = useState<ChecklistItem[]>(INITIAL_CHECKLIST_ITEMS);
 
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          const doneIds = new Set(parsed.filter((v): v is string => typeof v === "string"));
+          setItems(INITIAL_CHECKLIST_ITEMS.map((it) => ({ ...it, done: doneIds.has(it.id) })));
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
   const total = items.length;
   const completed = items.filter((i) => i.done).length;
   const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
 
   const toggleItem = (id: string) => {
-    setItems((prev) => prev.map((it) => (it.id === id ? { ...it, done: !it.done } : it)));
+    setItems((prev) => {
+      const next = prev.map((it) => (it.id === id ? { ...it, done: !it.done } : it));
+      try {
+        localStorage.setItem(
+          CHECKLIST_STORAGE_KEY,
+          JSON.stringify(next.filter((it) => it.done).map((it) => it.id))
+        );
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
   };
 
   const navSubPills: Array<{ id: PageId; label: string; active?: boolean }> = [
@@ -36,7 +65,7 @@ export function PanduanSection() {
           {navSubPills.map((p) => (
             <a
               key={p.id}
-              href={`#${p.id}`}
+              href={pageToPath(p.id)}
               onClick={(e) => {
                 e.preventDefault();
                 switchPage(p.id);
