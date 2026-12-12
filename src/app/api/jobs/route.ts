@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   }
 
   const ip = getClientIp(req);
-  const limit = checkRateLimit(`jobs:${ip}`, 3, 15 * 60 * 1000);
+  const limit = await checkRateLimit(`jobs:${ip}`, 3, 15 * 60 * 1000);
   if (!limit.allowed) {
     return NextResponse.json(
       { error: "Terlalu banyak kiriman lowongan. Coba lagi beberapa menit lagi." },

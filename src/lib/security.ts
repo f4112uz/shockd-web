@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { getAdminSupabase } from "@/lib/supabase";
 
 interface RateEntry {
   count: number;
@@ -17,7 +18,7 @@ export function getClientIp(req: NextRequest): string {
   return "unknown-ip";
 }
 
-export function checkRateLimit(
+function checkMemoryRateLimit(
   key: string,
   maxRequests = 5,
   windowMs = 10 * 60 * 1000
@@ -44,6 +45,41 @@ export function checkRateLimit(
 
   existing.count += 1;
   return { allowed: true, retryAfterSec: 0 };
+}
+
+type RateLimitResult = { allowed: boolean; retryAfterSec: number };
+
+async function hashKey(key: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Rate limiter bersama lintas instance serverless (disimpan di Supabase via RPC
+ * `check_rate_limit`). Jika RPC belum dipasang / Supabase tidak terjangkau,
+ * otomatis kembali ke limiter in-memory agar situs tetap berjalan.
+ */
+export async function checkRateLimit(
+  key: string,
+  maxRequests = 5,
+  windowMs = 10 * 60 * 1000
+): Promise<RateLimitResult> {
+  try {
+    const supabase = getAdminSupabase();
+    const { data, error } = await supabase
+      .rpc("check_rate_limit", {
+        p_key: await hashKey(key),
+        p_max: maxRequests,
+        p_window_seconds: Math.ceil(windowMs / 1000),
+      })
+      .abortSignal(AbortSignal.timeout(2500));
+    if (!error && typeof data === "number") {
+      return data > 0 ? { allowed: false, retryAfterSec: data } : { allowed: true, retryAfterSec: 0 };
+    }
+  } catch {
+    // fallback di bawah
+  }
+  return checkMemoryRateLimit(key, maxRequests, windowMs);
 }
 
 export function isAllowedPostOrigin(req: NextRequest): boolean {

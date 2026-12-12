@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   }
 
   const ip = getClientIp(req);
-  const limit = checkRateLimit(`report:${ip}`, 6, 15 * 60 * 1000);
+  const limit = await checkRateLimit(`report:${ip}`, 6, 15 * 60 * 1000);
   if (!limit.allowed) {
     return NextResponse.json(
       { error: "Terlalu banyak laporan dalam waktu singkat. Coba lagi nanti." },

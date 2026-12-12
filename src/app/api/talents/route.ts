@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
   }
 
   const ip = getClientIp(req);
-  const limit = checkRateLimit(`talents:${ip}`, 3, 15 * 60 * 1000);
+  const limit = await checkRateLimit(`talents:${ip}`, 3, 15 * 60 * 1000);
   if (!limit.allowed) {
     return NextResponse.json(
       { error: "Terlalu banyak percobaan pendaftaran kandidat. Coba lagi nanti." },

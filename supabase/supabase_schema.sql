@@ -168,3 +168,44 @@ alter table public.story_reports enable row level security;
 create policy "Hanya Admin bisa melihat dan memproses laporan"
   on public.story_reports for all
   using (public.is_admin());
+
+-- 8. Rate Limiter Bersama (dipakai semua API POST lintas instance serverless Vercel)
+-- Tidak ada policy: hanya service role (server) yang bisa mengakses.
+create table if not exists public.rate_limits (
+  key text primary key,
+  count integer not null default 0,
+  reset_at timestamptz not null
+);
+
+alter table public.rate_limits enable row level security;
+
+create or replace function public.check_rate_limit(p_key text, p_max integer, p_window_seconds integer)
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_count integer;
+  v_reset timestamptz;
+begin
+  insert into public.rate_limits as r (key, count, reset_at)
+  values (p_key, 1, now() + make_interval(secs => p_window_seconds))
+  on conflict (key) do update set
+    count = case when r.reset_at <= now() then 1 else r.count + 1 end,
+    reset_at = case when r.reset_at <= now() then now() + make_interval(secs => p_window_seconds) else r.reset_at end
+  returning count, reset_at into v_count, v_reset;
+
+  if random() < 0.01 then
+    delete from public.rate_limits where reset_at < now() - interval '1 day';
+  end if;
+
+  if v_count > p_max then
+    return greatest(1, ceil(extract(epoch from (v_reset - now())))::integer);
+  end if;
+  return 0;
+end;
+$$;
+
+revoke all on function public.check_rate_limit(text, integer, integer) from public, anon, authenticated;
+grant execute on function public.check_rate_limit(text, integer, integer) to service_role;
