@@ -1,13 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { useShockd } from "@/context/ShockdContext";
 import type { PageId } from "@/types/shockd";
 
 export function BerandaSection() {
   const { lang, t, switchPage } = useShockd();
-
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   const trustPillars =
     lang === "en"
@@ -43,45 +41,6 @@ export function BerandaSection() {
             badge: "TANPA EKSPOS EMAIL",
             title: "Privasi identitas terjaga",
             desc: "Email member disimpan terpisah khusus untuk moderasi dan tidak pernah muncul di halaman publik maupun respons API mana pun.",
-          },
-        ];
-
-  const faqItems =
-    lang === "en"
-      ? [
-          {
-            q: "Is shockd completely free, and is my salary data saved?",
-            a: "Yes, 100% free with no account wall for tools. The severance calculator, savings runway, bipartite letter generator, and ATS CV builder execute directly in your browser memory without storing salary numbers on our servers.",
-          },
-          {
-            q: "Does the calculator apply to contract workers (PKWT) too?",
-            a: "Yes. You can switch between PKWTT (permanent) and PKWT (contract) inside the calculator to estimate both statutory end-of-contract compensation and remaining-period rules under PP No. 35/2021.",
-          },
-          {
-            q: "Why should I not sign a voluntary resignation letter during layoffs?",
-            a: "Signing a voluntary resignation forfeits statutory severance multipliers (UP + UPMK) and blocks eligibility for JKP BPJS Ketenagakerjaan (60% salary cash benefit for up to 6 months). Ask for a formal termination letter or Mutual Agreement (PB).",
-          },
-          {
-            q: "How are anonymous stories in Spill aja! moderated?",
-            a: "Only anonymous aliases appear publicly. An automated anti-doxing filter masks real company and personal names, and any risky post can be reported directly by community members.",
-          },
-        ]
-      : [
-          {
-            q: "Apakah semua fitur shockd gratis, dan apakah data gajiku disimpan?",
-            a: "Ya, 100% gratis dan alat bantu langsung bisa dipakai tanpa login. Kalkulator pesangon, runway tabungan, generator surat bipartit, dan CV ATS diproses penuh di browser kamu sehingga nominal gaji tidak pernah dikirim ke server.",
-          },
-          {
-            q: "Apakah kalkulator bisa dipakai untuk karyawan kontrak (PKWT)?",
-            a: "Bisa. Di halaman Kalkulator kamu bisa memilih status PKWTT (karyawan tetap) atau PKWT (kontrak) untuk menghitung estimasi kompensasi masa kerja maupun sisa kontrak sesuai PP No. 35/2021.",
-          },
-          {
-            q: "Kenapa tidak boleh langsung tanda tangan surat resign sukarela?",
-            a: "Mengajukan resign sukarela menggugurkan hak uang pesangon (UP & UPMK) sekaligus menggagalkan klaim tunai JKP BPJS Ketenagakerjaan (60% gaji selama maksimal 6 bulan). Minta Surat PHK resmi atau Perjanjian Bersama (PB).",
-          },
-          {
-            q: "Bagaimana keamanan cerita anonim di Spill aja! dijaga?",
-            a: "Hanya username samaran yang tampil ke publik. Sistem otomatis menyaring nama PT, nama individu, serta frasa berisiko doxing atau pungutan loker palsu, dan komunitas bisa melaporkan postingan bermasalah kapan saja.",
           },
         ];
 
@@ -438,56 +397,10 @@ export function BerandaSection() {
         </div>
       </div>
 
-      <div className="surface-card p-6 md:p-8 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="font-serif-editorial text-2xl md:text-3xl font-extrabold">
-              {lang === "en" ? "Quick Answers (FAQ)" : "Pertanyaan yang Sering Muncul (FAQ)"}
-            </h2>
-            <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-              {lang === "en"
-                ? "Common doubts before calculating severance or sharing anonymously."
-                : "Hal-hal penting yang sering ditanyakan sebelum mulai hitung hak atau berbagi cerita."}
-            </p>
-          </div>
-        </div>
-
-        <div className="space-y-2.5">
-          {faqItems.map((item, idx) => {
-            const isOpen = openFaqIdx === idx;
-            return (
-              <div
-                key={item.q}
-                className="surface-muted overflow-hidden"
-                style={{ borderColor: isOpen ? "var(--accent-primary)" : "var(--border-soft)" }}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 font-display-fun font-extrabold text-sm md:text-base tap-target"
-                >
-                  <span>{item.q}</span>
-                  <span
-                    aria-hidden="true"
-                    className="shrink-0 text-base font-extrabold"
-                    style={{ color: "var(--accent-primary)" }}
-                  >
-                    {isOpen ? "-" : "+"}
-                  </span>
-                </button>
-                {isOpen && (
-                  <div
-                    className="px-4 pb-4 pt-1 text-sm leading-relaxed border-t"
-                    style={{ color: "var(--text-secondary)", borderColor: "var(--border-soft)" }}
-                  >
-                    {item.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+      <div className="flex justify-center">
+        <a href="/faq" onClick={(e) => handleNav(e, "faq")} className="text-sm font-bold underline">
+          {lang === "en" ? "Have questions? See all FAQ →" : "Ada pertanyaan? Lihat semua FAQ →"}
+        </a>
       </div>
     </section>
   );

@@ -43,6 +43,15 @@ const FAQ_ID: Array<{ group: string; items: FaqItem[] }> = [
         link: { page: "privasi", label: "Baca Kebijakan Privasi" },
       },
       {
+        q: "Apakah kalkulator bisa dipakai untuk karyawan kontrak (PKWT)?",
+        a: "Bisa. Di halaman Kalkulator kamu bisa memilih status PKWTT (karyawan tetap) atau PKWT (kontrak) untuk menghitung estimasi kompensasi masa kerja maupun sisa kontrak sesuai PP No. 35/2021.",
+        link: { page: "kalkulator", label: "Buka kalkulator" },
+      },
+      {
+        q: "Kenapa tidak boleh langsung tanda tangan surat resign sukarela?",
+        a: "Mengajukan resign sukarela menggugurkan hak uang pesangon (UP & UPMK) sekaligus menggagalkan klaim tunai JKP BPJS Ketenagakerjaan (60% gaji selama maksimal 6 bulan). Minta Surat PHK resmi atau Perjanjian Bersama (PB).",
+      },
+      {
         q: "Hasil hitungan saya beda dengan yang ditawarkan perusahaan. Harus bagaimana?",
         a: "Catat selisihnya, minta rincian tertulis dari HR, lalu ajukan perundingan bipartit. Generator surat bipartit di shockd bisa membantu menyusun draf permohonannya.",
         link: { page: "hukum", label: "Buka generator surat bipartit" },
@@ -102,6 +111,15 @@ const FAQ_EN: Array<{ group: string; items: FaqItem[] }> = [
         q: "Is my salary data sent to a server?",
         a: "No. The severance calculator, Runway Tracker, ATS CV builder, and bipartite letter generator run entirely in your browser. Salary figures and CV content are never sent to shockd's servers.",
         link: { page: "privasi", label: "Read the Privacy Policy" },
+      },
+      {
+        q: "Does the calculator work for contract workers (PKWT)?",
+        a: "Yes. You can switch between PKWTT (permanent) and PKWT (contract) inside the calculator to estimate both end-of-contract compensation and remaining-period rules under PP No. 35/2021.",
+        link: { page: "kalkulator", label: "Open the calculator" },
+      },
+      {
+        q: "Why shouldn't I sign a voluntary resignation letter during a layoff?",
+        a: "A voluntary resignation forfeits statutory severance (UP + UPMK) and blocks eligibility for the JKP BPJS Ketenagakerjaan cash benefit (60% of salary for up to 6 months). Ask for a formal termination letter or a Mutual Agreement (PB) instead.",
       },
       {
         q: "My result differs from what my company offered. What should I do?",
