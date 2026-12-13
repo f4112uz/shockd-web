@@ -209,3 +209,20 @@ $$;
 
 revoke all on function public.check_rate_limit(text, integer, integer) from public, anon, authenticated;
 grant execute on function public.check_rate_limit(text, integer, integer) to service_role;
+
+-- 9. Pesan Formulir Hubungi Kami (100% Tertutup dari Akses Publik)
+create table if not exists public.contact_messages (
+  id uuid primary key default gen_random_uuid(),
+  name text,
+  email text not null,
+  topic text not null default 'umum' check (topic in ('umum', 'masukan', 'laporan', 'hapus_data', 'kemitraan', 'lainnya')),
+  message text not null,
+  status text not null default 'open' check (status in ('open', 'replied', 'closed')),
+  created_at timestamptz not null default now()
+);
+
+alter table public.contact_messages enable row level security;
+
+create policy "Hanya Admin bisa membaca dan memproses pesan kontak"
+  on public.contact_messages for all
+  using (public.is_admin());

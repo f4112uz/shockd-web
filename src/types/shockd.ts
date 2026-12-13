@@ -14,7 +14,11 @@ export type PageId =
   | "talent-pool"
   | "hukum"
   | "guidelines"
-  | "uu-naker";
+  | "uu-naker"
+  | "faq"
+  | "kontak"
+  | "privasi"
+  | "ketentuan";
 
 export type GatedModalTarget = "story" | "job" | "talent";
 

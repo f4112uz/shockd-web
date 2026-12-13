@@ -17,6 +17,10 @@ export const PAGE_PATHS: Record<PageId, string> = {
   hukum: "/hukum",
   guidelines: "/guidelines",
   "uu-naker": "/uu-naker",
+  faq: "/faq",
+  kontak: "/kontak",
+  privasi: "/privasi",
+  ketentuan: "/ketentuan",
 };
 
 const PATH_TO_PAGE_MAP: Record<string, PageId> = Object.entries(PAGE_PATHS).reduce(
@@ -122,6 +126,30 @@ export const ROUTE_SEO: Record<PageId, RouteSeoEntry> = {
     description:
       "Rangkuman pasal krusial UU No. 27/2026, PP No. 35/2021, aturan notice H-14, batas PKWT, hingga larangan penahanan ijazah.",
     keywords: ["pasal PHK UU 27 2026", "PP 35 2021", "larangan tahan ijazah", "aturan pesangon"],
+  },
+  faq: {
+    title: "FAQ: Pertanyaan Umum Seputar shockd, Pesangon & Privasi | shockd",
+    description:
+      "Jawaban singkat untuk pertanyaan yang paling sering ditanyakan tentang shockd: cara kerja kalkulator pesangon, keamanan data, cerita anonim, loker referral, dan cara menghubungi tim.",
+    keywords: ["FAQ shockd", "pertanyaan pesangon", "cara pakai kalkulator pesangon", "shockd aman"],
+  },
+  kontak: {
+    title: "Hubungi Kami | shockd",
+    description:
+      "Kirim pertanyaan, masukan, laporan konten, atau permintaan hapus data ke tim shockd lewat formulir kontak.",
+    keywords: ["kontak shockd", "hubungi shockd", "laporan konten", "hapus data"],
+  },
+  privasi: {
+    title: "Kebijakan Privasi | shockd",
+    description:
+      "Data apa saja yang dikumpulkan shockd, untuk apa dipakai, di mana disimpan, dan bagaimana kamu bisa meminta akses atau penghapusan data.",
+    keywords: ["kebijakan privasi shockd", "UU PDP", "perlindungan data pribadi"],
+  },
+  ketentuan: {
+    title: "Syarat & Ketentuan Penggunaan | shockd",
+    description:
+      "Aturan penggunaan shockd: sifat informasi (bukan nasihat hukum), konten pengguna, larangan doxing, dan batasan tanggung jawab.",
+    keywords: ["syarat ketentuan shockd", "terms of use shockd"],
   },
 };
 

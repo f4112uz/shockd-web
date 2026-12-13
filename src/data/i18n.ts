@@ -15,6 +15,10 @@ export const PAGE_TITLES: Record<Lang, Record<PageId, string>> = {
     hukum: "Generator Surat Bipartit & Cek Hukum",
     guidelines: "Aturan Main Komunitas (Guidelines)",
     "uu-naker": "Referensi UU Ketenagakerjaan & Pasal PHK",
+    faq: "Pertanyaan Umum (FAQ)",
+    kontak: "Hubungi Kami",
+    privasi: "Kebijakan Privasi",
+    ketentuan: "Syarat & Ketentuan",
   },
   en: {
     beranda: "Home",
@@ -30,6 +34,10 @@ export const PAGE_TITLES: Record<Lang, Record<PageId, string>> = {
     hukum: "Bipartite Negotiation Letter",
     guidelines: "Community Guidelines",
     "uu-naker": "Labor Law & Layoff Articles",
+    faq: "Frequently Asked Questions",
+    kontak: "Contact Us",
+    privasi: "Privacy Policy",
+    ketentuan: "Terms of Use",
   },
 };
 
