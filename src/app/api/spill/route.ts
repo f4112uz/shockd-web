@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabase } from "@/lib/supabase";
+import { getVerifiedEmail } from "@/lib/requireUser";
 import { checkAndSanitizeText, stripHtmlTags } from "@/lib/antiDoxing";
 import {
   checkRateLimit,
@@ -80,7 +81,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const email = stripHtmlTags(String(payload.email || "")).toLowerCase().slice(0, 120);
+  const email = (await getVerifiedEmail(req)) || "";
   const rawUser = stripHtmlTags(String(payload.username || "")).replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 24);
   const username = rawUser ? (rawUser.startsWith("@") ? rawUser : "@" + rawUser) : "@anonim";
   const rawRole = stripHtmlTags(String(payload.role || "")).slice(0, 80);
@@ -90,8 +91,8 @@ export async function POST(req: NextRequest) {
 
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json(
-      { error: "Masukkan email aktif yang valid untuk verifikasi anti-bot (tidak akan ditampilkan ke publik)." },
-      { status: 400 }
+      { error: "Masuk dengan Google dulu untuk mengirim. / Please sign in with Google first." },
+      { status: 401 }
     );
   }
 

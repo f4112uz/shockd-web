@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
+import { authJsonHeaders } from "@/lib/authClient";
 
 export function TalentModal() {
   const {
@@ -63,7 +64,7 @@ export function TalentModal() {
     try {
       const res = await fetch("/api/talents", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await authJsonHeaders(),
         body: JSON.stringify({
           email: spillUser.email,
           name: name.trim(),

@@ -3,6 +3,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { INITIAL_JOBS, INITIAL_STORIES, INITIAL_TALENTS } from "@/data/content";
+import { getAuthClient, signOutAuth } from "@/lib/authClient";
 import { I18N, PAGE_TITLES } from "@/data/i18n";
 import { pageToPath, pathToPage, VALID_PAGE_IDS } from "@/lib/routes";
 import type {
@@ -30,6 +31,7 @@ interface ShockdContextValue {
   switchPage: (page: PageId) => void;
   pageTitle: string;
   spillUser: SpillUser | null;
+  authEmail: string | null;
   saveSpillUser: (user: SpillUser) => void;
   clearSpillUser: () => void;
   stories: StoryItem[];
@@ -70,6 +72,7 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("id");
   const [theme, setTheme] = useState<Theme>("light");
   const [spillUser, setSpillUser] = useState<SpillUser | null>(null);
+  const [authEmail, setAuthEmail] = useState<string | null>(null);
   const [stories, setStories] = useState<StoryItem[]>(INITIAL_STORIES);
   const [jobs, setJobs] = useState<JobItem[]>(INITIAL_JOBS);
   const [talents, setTalents] = useState<TalentItem[]>(INITIAL_TALENTS);
@@ -91,18 +94,54 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
+  // Google sign-in session (Supabase Auth). The public username is stored per email in this browser.
   useEffect(() => {
     try {
-      const raw = localStorage.getItem("shockd_spill_user");
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<SpillUser>;
-        if (parsed.email && parsed.username) {
-          setSpillUser({ email: parsed.email, username: parsed.username });
-        }
-      }
+      localStorage.removeItem("shockd_spill_user");
     } catch {
       // Ignore storage errors
     }
+    const client = getAuthClient();
+    if (!client) return;
+
+    const applySession = (email: string | null) => {
+      setAuthEmail(email);
+      if (!email) {
+        setSpillUser(null);
+        return;
+      }
+      let username = "";
+      try {
+        const map = JSON.parse(localStorage.getItem("shockd_usernames") || "{}");
+        username = typeof map[email] === "string" ? map[email] : "";
+      } catch {
+        // Ignore storage errors
+      }
+      setSpillUser(username ? { email, username } : null);
+
+      let pending: GatedModalTarget | null = null;
+      try {
+        pending = localStorage.getItem("shockd_pending_target") as GatedModalTarget | null;
+        localStorage.removeItem("shockd_pending_target");
+      } catch {
+        // Ignore storage errors
+      }
+      if (pending) {
+        if (!username) setSignUpTarget(pending);
+        else if (pending !== "comment") setActiveFormModal(pending);
+      }
+    };
+
+    client.auth.getSession().then(({ data }) => applySession(data.session?.user?.email?.toLowerCase() ?? null));
+    const { data: sub } = client.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_IN" || event === "SIGNED_OUT") {
+        applySession(session?.user?.email?.toLowerCase() ?? null);
+      }
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
 
     const syncLegacyHash = () => {
       if (window.location.pathname !== "/") return;
@@ -240,7 +279,9 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
   const saveSpillUser = useCallback((user: SpillUser) => {
     setSpillUser(user);
     try {
-      localStorage.setItem("shockd_spill_user", JSON.stringify(user));
+      const map = JSON.parse(localStorage.getItem("shockd_usernames") || "{}");
+      map[user.email] = user.username;
+      localStorage.setItem("shockd_usernames", JSON.stringify(map));
     } catch {
       // Ignore storage errors
     }
@@ -248,11 +289,8 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
 
   const clearSpillUser = useCallback(() => {
     setSpillUser(null);
-    try {
-      localStorage.removeItem("shockd_spill_user");
-    } catch {
-      // Ignore storage errors
-    }
+    setAuthEmail(null);
+    signOutAuth().catch(() => undefined);
   }, []);
 
   const openGatedModal = useCallback(
@@ -288,6 +326,7 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
         switchPage,
         pageTitle: PAGE_TITLES[lang][activePage] || activePage,
         spillUser,
+        authEmail,
         saveSpillUser,
         clearSpillUser,
         stories,

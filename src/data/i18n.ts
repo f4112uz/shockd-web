@@ -222,7 +222,7 @@ export const I18N = {
     wlSubmitBtn: "Masuk Waitlist Gratis",
     spillHeading: "Spill aja! & Cara Bangkit (100% Anonim)",
     spillSub:
-      "Baca cerita pejuang layoff, beri reaksi emoji, ikut diskusi, atau daftar singkat dengan email & username anonim untuk langsung spill pengalamanmu.",
+      "Baca cerita pejuang layoff, beri reaksi emoji, ikut diskusi, atau masuk dengan Google & pilih username anonim untuk langsung spill pengalamanmu.",
     spillAddBtn: "+ Ikutan Spill Cerita Anonim",
     spillSafetyTitle: "Dilindungi Radar Anti-Doxing & Sensor Nama PT Otomatis",
     spillSafetyDesc:
@@ -235,9 +235,9 @@ export const I18N = {
     lokerHeading: "Loker Jalur Orang Dalem (Referral Komunitas)",
     lokerSub:
       "Lowongan kerja titipan langsung dari alumni dan praktisi industri. Klik kartu lowongan untuk melihat cara titip CV melalui jalur internal referral.",
-    lokerSafetyTitle: "Lowongan Terkurasi & Bebas Pungutan",
+    lokerSafetyTitle: "Lowongan Bebas Pungutan & Bisa Dilaporkan",
     lokerSafetyDesc:
-      "Setiap lowongan yang dikirim wajib melampirkan email aktif pemberi referral untuk verifikasi internal sebelum tampil di halaman publik.",
+      "Setiap lowongan dikirim oleh member yang masuk dengan akun Google. Lowongan yang mencurigakan atau meminta bayaran bisa langsung dilaporkan dan akan diturunkan admin.",
     talentHeading: "Bursa Talent Siap Kerja (0-Day Notice Period)",
     talentSub:
       "Direktori kandidat berpengalaman yang siap bergabung segera tanpa one-month notice. Perekrut dan HR dapat melihat ringkasan keahlian serta menghubungi kandidat secara langsung.",
@@ -512,9 +512,9 @@ export const I18N = {
     lokerHeading: "Internal Referral Job Board",
     lokerSub:
       "Open roles shared directly by alumni and peers. Click any listing to view referral instructions and apply directly.",
-    lokerSafetyTitle: "Curated & 100% Fee-Free Referrals",
+    lokerSafetyTitle: "Fee-Free Referrals You Can Report",
     lokerSafetyDesc:
-      "Every submitted opening requires the referrer's active email for internal verification before going live.",
+      "Every opening is posted by a member signed in with Google. Report any suspicious listing or one that asks for payment, and an admin will take it down.",
     talentHeading: "Immediately Available Talent Pool (0-Day Notice)",
     talentSub:
       "Directory of experienced candidates ready to join immediately with zero notice period. Recruiters and hiring managers can review profiles and reach out directly.",

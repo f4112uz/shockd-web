@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
+import { authJsonHeaders } from "@/lib/authClient";
 import { detectContentRisk } from "@/data/content";
 import type { StoryUserReactions } from "@/types/shockd";
 
@@ -116,7 +117,7 @@ export function CeritaSection() {
     try {
       const res = await fetch("/api/comments", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await authJsonHeaders(),
         body: JSON.stringify({
           storyId,
           email: spillUser.email,

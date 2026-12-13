@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
+import { authJsonHeaders } from "@/lib/authClient";
 
 export function JobModal() {
   const {
@@ -51,7 +52,7 @@ export function JobModal() {
     try {
       const res = await fetch("/api/jobs", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await authJsonHeaders(),
         body: JSON.stringify({
           email: spillUser.email,
           title: title.trim(),

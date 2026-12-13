@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
+import { authJsonHeaders } from "@/lib/authClient";
 
 export function StoryModal() {
   const {
@@ -49,7 +50,7 @@ export function StoryModal() {
     try {
       const res = await fetch("/api/spill", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await authJsonHeaders(),
         body: JSON.stringify({
           email: spillUser.email,
           username: spillUser.username,

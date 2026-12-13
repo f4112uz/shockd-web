@@ -2,15 +2,14 @@
 
 import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+import { signInWithGoogle } from "@/lib/authClient";
 
 export function SpillSignUpModal() {
-  const { lang, signUpTarget, setSignUpTarget, setActiveFormModal, saveSpillUser } = useShockd();
+  const { lang, signUpTarget, setSignUpTarget, setActiveFormModal, saveSpillUser, authEmail, clearSpillUser } = useShockd();
   const isEn = lang === "en";
 
-  const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
+  const [redirecting, setRedirecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   if (!signUpTarget) return null;
@@ -18,12 +17,12 @@ export function SpillSignUpModal() {
   let title = isEn ? "Sign Up First to Spill Your Story!" : "Daftar Dulu Biar Bisa Spill!";
   let desc: React.ReactNode = isEn ? (
     <>
-      To share your story on <strong>Spill aja!</strong>, sign up briefly with your active email and an anonymous{" "}
+      To share your story on <strong>Spill aja!</strong>, sign up briefly with Google and an anonymous{" "}
       <strong>@username</strong>. Your email is never shown publicly and your story publishes immediately.
     </>
   ) : (
     <>
-      Untuk mulai menceritakan pengalamanmu di <strong>Spill aja!</strong>, silakan daftar singkat pakai email aktif
+      Untuk mulai menceritakan pengalamanmu di <strong>Spill aja!</strong>, silakan daftar singkat pakai akun Google
       dan buat <strong>@username</strong> anonim. Emailmu tidak akan pernah ditampilkan ke publik, dan setelah daftar
       ceritamu bisa langsung tayang.
     </>
@@ -34,12 +33,12 @@ export function SpillSignUpModal() {
     title = isEn ? "Sign Up First to Post a Referral Job!" : "Daftar Dulu Biar Bisa Titip Loker!";
     desc = isEn ? (
       <>
-        To share an internal referral job on <strong>Loker Jalur Orang Dalem</strong>, sign up briefly with your active
+        To share an internal referral job on <strong>Loker Jalur Orang Dalem</strong>, sign up briefly with Google and
         email and a handle. Your email stays 100% private and your listing publishes immediately.
       </>
     ) : (
       <>
-        Untuk menitipkan lowongan di <strong>Loker Jalur Orang Dalem</strong>, daftar singkat dulu pakai email aktif
+        Untuk menitipkan lowongan di <strong>Loker Jalur Orang Dalem</strong>, daftar singkat dulu pakai akun Google
         dan buat <strong>@username</strong>. Emailmu 100% privat, tidak tampil ke publik, dan loker langsung tayang.
       </>
     );
@@ -48,12 +47,12 @@ export function SpillSignUpModal() {
     title = isEn ? "Sign Up First to Reply!" : "Daftar Dulu Biar Bisa Balas!";
     desc = isEn ? (
       <>
-        To reply in <strong>Spill aja!</strong>, sign up briefly with your active email and an anonymous{" "}
+        To reply in <strong>Spill aja!</strong>, sign up briefly with Google and an anonymous{" "}
         <strong>@username</strong>. Your email is never shown publicly.
       </>
     ) : (
       <>
-        Untuk membalas cerita di <strong>Spill aja!</strong>, daftar singkat dulu pakai email aktif dan buat{" "}
+        Untuk membalas cerita di <strong>Spill aja!</strong>, daftar singkat dulu pakai akun Google dan buat{" "}
         <strong>@username</strong> anonim. Emailmu tidak akan pernah ditampilkan ke publik.
       </>
     );
@@ -62,38 +61,48 @@ export function SpillSignUpModal() {
     title = isEn ? "Sign Up First to Join Talent Pool!" : "Daftar Dulu Biar Bisa Gabung Bursa Talent!";
     desc = isEn ? (
       <>
-        To list your profile in <strong>0-Day Notice Talent Pool</strong>, sign up briefly with your active email and a
+        To list your profile in <strong>0-Day Notice Talent Pool</strong>, sign up briefly with Google and a
         handle. Your email stays private and your profile goes live immediately.
       </>
     ) : (
       <>
-        Untuk memajang profilmu di <strong>Bursa Talent 0-Day Notice</strong>, daftar singkat dulu pakai email aktif dan
+        Untuk memajang profilmu di <strong>Bursa Talent 0-Day Notice</strong>, daftar singkat dulu pakai akun Google dan
         buat <strong>@username</strong>. Emailmu 100% privat dan profilmu langsung tayang.
       </>
     );
     submitLabel = isEn ? "Sign Up & Join Talent Pool ->" : "Daftar & Lanjut Pajang Profil ->";
   }
 
+  const handleGoogle = async () => {
+    setError(null);
+    setRedirecting(true);
+    try {
+      localStorage.setItem("shockd_pending_target", signUpTarget);
+    } catch {
+      // Ignore storage errors
+    }
+    const err = await signInWithGoogle();
+    if (err) {
+      setRedirecting(false);
+      setError(isEn ? "Google sign-in is not available right now. Please try again later." : "Login Google sedang tidak tersedia. Coba lagi nanti.");
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanEmail = email.trim().toLowerCase();
-    const rawUser = username.trim().replace(/[^a-zA-Z0-9._@-]/g, "");
-    const cleanHandle = rawUser.replace(/^@+/, "");
-
-    if (!EMAIL_RE.test(cleanEmail) || cleanHandle.length < 3) {
+    if (!authEmail) return;
+    const cleanHandle = username.trim().replace(/[^a-zA-Z0-9._-]/g, "").replace(/^@+/, "");
+    if (cleanHandle.length < 3) {
       setError(
         isEn
-          ? "Please enter a valid email and an anonymous username (min 3 characters)."
-          : "Masukkan email aktif yang valid dan username anonim minimal 3 karakter."
+          ? "Choose an anonymous username of at least 3 characters (letters, numbers, . _ -)."
+          : "Buat username anonim minimal 3 karakter (huruf, angka, . _ -)."
       );
       return;
     }
-
     setError(null);
-    const formattedUser = "@" + cleanHandle.slice(0, 23);
-    saveSpillUser({ email: cleanEmail, username: formattedUser });
+    saveSpillUser({ email: authEmail, username: "@" + cleanHandle.slice(0, 23) });
     const nextTarget = signUpTarget;
-    setEmail("");
     setUsername("");
     setSignUpTarget(null);
     if (nextTarget !== "comment") setActiveFormModal(nextTarget);
@@ -134,21 +143,51 @@ export function SpillSignUpModal() {
           <p style={{ color: "var(--text-secondary)" }}>{desc}</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3" noValidate>
-          <div>
-            <label htmlFor="spillAuthEmail" className="block text-xs font-bold mb-1">
-              {isEn ? "Active Email (Private, Never Shown Publicly)" : "Email Aktif (Privat, Tidak Tampil ke Publik)"}
-            </label>
-            <input
-              type="email"
-              id="spillAuthEmail"
-              className="input-field text-sm"
-              placeholder="nama@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+        {!authEmail ? (
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={handleGoogle}
+              disabled={redirecting}
+              className="btn-secondary tap-target w-full text-sm gap-2.5"
+            >
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
+                <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+                <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+                <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
+              </svg>
+              {redirecting ? (isEn ? "Opening Google..." : "Membuka Google...") : isEn ? "Continue with Google" : "Lanjut dengan Google"}
+            </button>
+            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+              {isEn
+                ? "Google only confirms your email is real. Your email and Google name are never shown publicly; you'll pick an anonymous username next."
+                : "Google hanya memastikan emailmu asli. Email dan nama Google-mu tidak pernah ditampilkan ke publik; setelah ini kamu memilih username anonim."}
+            </p>
+            {error && (
+              <div
+                className="text-xs font-bold p-2 rounded-lg"
+                style={{ backgroundColor: "var(--danger-bg)", color: "var(--danger-text)" }}
+                role="alert"
+              >
+                {error}
+              </div>
+            )}
           </div>
+        ) : (
+        <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+          <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
+            {isEn ? "Signed in privately as " : "Masuk secara privat sebagai "}
+            <strong>{authEmail}</strong>{" "}
+            <button
+              type="button"
+              onClick={() => clearSpillUser()}
+              className="underline"
+              style={{ background: "none", border: "none", padding: 0, color: "var(--text-muted)" }}
+            >
+              {isEn ? "(switch account)" : "(ganti akun)"}
+            </button>
+          </p>
           <div>
             <label htmlFor="spillAuthUsername" className="block text-xs font-bold mb-1">
               {isEn ? "Create Anonymous Username" : "Buat Username Anonim"}
@@ -187,6 +226,7 @@ export function SpillSignUpModal() {
             </button>
           </div>
         </form>
+        )}
       </div>
     </div>
   );

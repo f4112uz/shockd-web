@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabase } from "@/lib/supabase";
+import { getVerifiedEmail } from "@/lib/requireUser";
 import { checkAndSanitizeText, stripHtmlTags } from "@/lib/antiDoxing";
 import {
   checkRateLimit,
@@ -44,7 +45,7 @@ export async function POST(req: NextRequest) {
   }
 
   const storyId = String(payload.storyId || "");
-  const email = stripHtmlTags(String(payload.email || "")).toLowerCase().slice(0, 120);
+  const email = (await getVerifiedEmail(req)) || "";
   const rawUser = stripHtmlTags(String(payload.username || "")).replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 24);
   const alias = rawUser ? "@" + rawUser : "@anonim";
   const vibeRaw = String(payload.vibe || "");
@@ -55,7 +56,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Cerita tidak ditemukan." }, { status: 404 });
   }
   if (!EMAIL_RE.test(email)) {
-    return NextResponse.json({ error: "Daftar dulu dengan email aktif untuk membalas." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Masuk dengan Google dulu untuk mengirim. / Please sign in with Google first." },
+      { status: 401 }
+    );
   }
   if (rawBody.length < 5) {
     return NextResponse.json({ error: "Tulis balasan minimal 5 karakter." }, { status: 400 });

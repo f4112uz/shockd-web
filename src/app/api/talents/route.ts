@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabase } from "@/lib/supabase";
+import { getVerifiedEmail } from "@/lib/requireUser";
 import { checkAndSanitizeText, stripHtmlTags } from "@/lib/antiDoxing";
 import {
   checkRateLimit,
@@ -61,7 +62,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Verifikasi anti-bot gagal." }, { status: 403 });
   }
 
-  const email = stripHtmlTags(String(payload.email || "")).toLowerCase().slice(0, 120);
+  const email = (await getVerifiedEmail(req)) || "";
   const rawName = stripHtmlTags(String(payload.name || "")).slice(0, 80);
   const rawRole = stripHtmlTags(String(payload.role || "")).slice(0, 120);
   const dept = stripHtmlTags(String(payload.dept || "Teknologi & Data")).slice(0, 60);
@@ -71,8 +72,8 @@ export async function POST(req: NextRequest) {
 
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json(
-      { error: "Email aktif wajib diisi agar tim kami dapat menghubungkanmu dengan perekrut." },
-      { status: 400 }
+      { error: "Masuk dengan Google dulu untuk mengirim. / Please sign in with Google first." },
+      { status: 401 }
     );
   }
   if (!rawName || !rawRole || !rawPref || !rawSkills || rawBio.length < 15) {

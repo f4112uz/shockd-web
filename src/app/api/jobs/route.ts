@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabase } from "@/lib/supabase";
+import { getVerifiedEmail } from "@/lib/requireUser";
 import { checkAndSanitizeText, stripHtmlTags } from "@/lib/antiDoxing";
 import {
   checkRateLimit,
@@ -60,7 +61,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Verifikasi anti-bot gagal." }, { status: 403 });
   }
 
-  const email = stripHtmlTags(String(payload.email || "")).toLowerCase().slice(0, 120);
+  const email = (await getVerifiedEmail(req)) || "";
   const rawTitle = stripHtmlTags(String(payload.title || "")).slice(0, 120);
   const company = stripHtmlTags(String(payload.company || "")).slice(0, 120);
   const dept = stripHtmlTags(String(payload.dept || "Teknologi & Data")).slice(0, 60);
@@ -70,8 +71,8 @@ export async function POST(req: NextRequest) {
 
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json(
-      { error: "Email aktif wajib diisi untuk verifikasi pemberi referral (tidak ditampilkan ke publik)." },
-      { status: 400 }
+      { error: "Masuk dengan Google dulu untuk mengirim. / Please sign in with Google first." },
+      { status: 401 }
     );
   }
   if (!rawTitle || !company || !rawLocation || !rawReferrer || rawNotes.length < 10) {
