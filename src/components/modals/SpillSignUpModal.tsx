@@ -44,6 +44,20 @@ export function SpillSignUpModal() {
       </>
     );
     submitLabel = isEn ? "Sign Up & Post Job ->" : "Daftar & Lanjut Titip Loker ->";
+  } else if (signUpTarget === "comment") {
+    title = isEn ? "Sign Up First to Reply!" : "Daftar Dulu Biar Bisa Balas!";
+    desc = isEn ? (
+      <>
+        To reply in <strong>Spill aja!</strong>, sign up briefly with your active email and an anonymous{" "}
+        <strong>@username</strong>. Your email is never shown publicly.
+      </>
+    ) : (
+      <>
+        Untuk membalas cerita di <strong>Spill aja!</strong>, daftar singkat dulu pakai email aktif dan buat{" "}
+        <strong>@username</strong> anonim. Emailmu tidak akan pernah ditampilkan ke publik.
+      </>
+    );
+    submitLabel = isEn ? "Sign Up & Reply ->" : "Daftar & Lanjut Balas ->";
   } else if (signUpTarget === "talent") {
     title = isEn ? "Sign Up First to Join Talent Pool!" : "Daftar Dulu Biar Bisa Gabung Bursa Talent!";
     desc = isEn ? (
@@ -82,7 +96,7 @@ export function SpillSignUpModal() {
     setEmail("");
     setUsername("");
     setSignUpTarget(null);
-    setActiveFormModal(nextTarget);
+    if (nextTarget !== "comment") setActiveFormModal(nextTarget);
   };
 
   return (

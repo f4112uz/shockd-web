@@ -20,7 +20,7 @@ export type PageId =
   | "privasi"
   | "ketentuan";
 
-export type GatedModalTarget = "story" | "job" | "talent";
+export type GatedModalTarget = "story" | "job" | "talent" | "comment";
 
 export interface SpillUser {
   email: string;
@@ -158,5 +158,5 @@ export interface JobDetailModalData {
 export interface ReportTarget {
   storyId: string;
   title: string;
-  targetType?: "story" | "job" | "talent";
+  targetType?: "story" | "job" | "talent" | "comment";
 }

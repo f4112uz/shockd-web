@@ -151,7 +151,7 @@ export function TalentModal() {
         >
           <span>
             {isEn ? "Active account:" : "Akun aktif:"} <strong>{spillUser?.username || "@anonim"}</strong> (
-            {isEn ? "Private email verified" : "Email privat terverifikasi"})
+            {isEn ? "private email, never shown" : "email privat, tidak ditampilkan"})
           </span>
           <button
             type="button"

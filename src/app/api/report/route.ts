@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
 
   const storyId = stripHtmlTags(String(payload.storyId || "")).slice(0, 80);
   const targetRaw = String(payload.targetType || "story");
-  const targetType = ["story", "job", "talent"].includes(targetRaw) ? targetRaw : "story";
+  const targetType = ["story", "job", "talent", "comment"].includes(targetRaw) ? targetRaw : "story";
   const reason = stripHtmlTags(String(payload.reason || "")).slice(0, 100);
   const details = stripHtmlTags(String(payload.details || "")).slice(0, 500);
 

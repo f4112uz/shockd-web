@@ -282,3 +282,12 @@ $$;
 
 revoke all on function public.vote_feature(text) from public, anon, authenticated;
 grant execute on function public.vote_feature(text) to service_role;
+
+-- 13. Laporan juga bisa menargetkan komentar
+alter table public.story_reports drop constraint if exists story_reports_target_type_check;
+alter table public.story_reports
+  add constraint story_reports_target_type_check check (target_type in ('story', 'job', 'talent', 'comment'));
+create index if not exists comments_story_id_idx on public.comments (story_id, created_at);
+
+-- 14. Fungsi trigger tidak perlu bisa dipanggil lewat RPC publik
+revoke execute on function public.prevent_role_escalation() from public, anon, authenticated;

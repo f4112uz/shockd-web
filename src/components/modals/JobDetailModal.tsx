@@ -22,7 +22,7 @@ export function JobDetailModal() {
       <div className="surface-card p-6 w-full max-w-md space-y-4">
         <div className="flex items-center justify-between">
           <h2 id="jobDetailModalTitle" className="font-serif-editorial text-2xl font-extrabold">
-            {isEn ? "Verified Access Details" : "Detail Akses Terverifikasi"}
+            {isEn ? "Access Details" : "Detail Akses"}
           </h2>
           <button type="button" onClick={() => setJobDetail(null)} className="btn-secondary tap-target text-xs">
             {isEn ? "Close (Esc)" : "Tutup (Esc)"}

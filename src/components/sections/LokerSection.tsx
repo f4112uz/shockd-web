@@ -28,7 +28,7 @@ export function LokerSection() {
     { value: "Kreatif & Marketing", label: "Kreatif & Marketing" },
   ];
 
-  const memberLabel = spillUser?.username || "Member Terverifikasi";
+  const memberLabel = spillUser?.username || "Member";
 
   return (
     <section id="loker" className="page-section space-y-6" aria-labelledby="jobs-heading">

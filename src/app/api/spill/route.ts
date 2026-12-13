@@ -26,7 +26,20 @@ export async function GET() {
     if (error) {
       return NextResponse.json({ error: "Gagal memuat daftar cerita." }, { status: 500 });
     }
-    return NextResponse.json({ stories: data || [] });
+    const ids = (data || []).map((s) => s.id);
+    let comments: unknown[] = [];
+    if (ids.length) {
+      // submitter_email tidak pernah ikut dikirim
+      const { data: cm } = await supabase
+        .from("comments")
+        .select("id, story_id, author_alias, vibe_tag, body, created_at")
+        .in("story_id", ids)
+        .eq("status", "approved")
+        .order("created_at", { ascending: true })
+        .limit(500);
+      comments = cm || [];
+    }
+    return NextResponse.json({ stories: data || [], comments });
   } catch {
     return NextResponse.json({ error: "Layanan cerita sedang tidak tersedia." }, { status: 500 });
   }

@@ -126,6 +126,19 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
         } catch {
           // ignore malformed storage
         }
+        const rawComments: Array<Record<string, unknown>> = Array.isArray(spillRes.value?.comments)
+          ? spillRes.value.comments
+          : [];
+        const commentsFor = (storyId: string) =>
+          rawComments
+            .filter((c) => String(c.story_id) === storyId)
+            .map((c) => ({
+              id: String(c.id),
+              author: `${String(c.author_alias || "@anonim")} • Member`,
+              vibe: String(c.vibe_tag || ""),
+              time: new Date(String(c.created_at)).toLocaleDateString("id-ID", { day: "numeric", month: "short" }),
+              text: String(c.body || ""),
+            }));
         const live: StoryItem[] = spillRes.value.stories.map((s: Record<string, unknown>) => ({
           id: String(s.id || ""),
           username: String(s.username || "@anonim"),
@@ -147,7 +160,7 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
             laugh: Boolean(savedReactions[String(s.id)]?.laugh),
             hug: Boolean(savedReactions[String(s.id)]?.hug),
           },
-          comments: [],
+          comments: commentsFor(String(s.id)),
           isPlaceholder: false,
         }));
         setStories([...live, ...INITIAL_STORIES]);

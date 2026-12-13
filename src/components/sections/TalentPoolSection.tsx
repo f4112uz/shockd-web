@@ -28,7 +28,7 @@ export function TalentPoolSection() {
     { value: "Kreatif & Marketing", label: "Kreatif & Marketing" },
   ];
 
-  const memberLabel = spillUser?.username || "Member Terverifikasi";
+  const memberLabel = spillUser?.username || "Member";
 
   return (
     <section id="talent-pool" className="page-section space-y-6" aria-labelledby="talent-heading">

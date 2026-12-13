@@ -77,7 +77,14 @@ export function CeritaSection() {
     );
   };
 
-  const handleCommentSubmit = (storyId: string) => {
+  const [commentSending, setCommentSending] = useState<Record<string, boolean>>({});
+
+  const handleCommentSubmit = async (storyId: string) => {
+    if (!spillUser) {
+      openGatedModal("comment");
+      return;
+    }
+    if (commentSending[storyId]) return;
     const rawText = (commentInputs[storyId] || "").trim();
     if (rawText.length < 5) {
       setCommentFeedbacks((prev) => ({
@@ -105,32 +112,60 @@ export function CeritaSection() {
     }
 
     const vibe = commentVibes[storyId] || "💡 Kasih Strategi";
-    const authorLabel = spillUser?.username ? `${spillUser.username} • Member` : "Anonim • Member Terverifikasi";
-
-    setStories((prev) =>
-      prev.map((st) => {
-        if (st.id !== storyId) return st;
-        return {
-          ...st,
-          comments: [
-            ...st.comments,
-            {
-              id: `cm-${Date.now()}`,
-              author: authorLabel,
-              vibe,
-              time: isEn ? "Just now" : "Baru saja",
-              text: rawText,
-            },
-          ],
-        };
-      })
-    );
-    setCommentInputs((prev) => ({ ...prev, [storyId]: "" }));
-    setCommentFeedbacks((prev) => {
-      const copy = { ...prev };
-      delete copy[storyId];
-      return copy;
-    });
+    setCommentSending((prev) => ({ ...prev, [storyId]: true }));
+    try {
+      const res = await fetch("/api/comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          storyId,
+          email: spillUser.email,
+          username: spillUser.username.replace(/^@/, ""),
+          vibe,
+          body: rawText,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.comment) {
+        throw new Error(data.error || (isEn ? "Failed to post reply." : "Gagal mengirim balasan."));
+      }
+      const cm = data.comment as Record<string, string>;
+      setStories((prev) =>
+        prev.map((st) =>
+          st.id !== storyId
+            ? st
+            : {
+                ...st,
+                comments: [
+                  ...st.comments,
+                  {
+                    id: cm.id,
+                    author: `${cm.author_alias} • Member`,
+                    vibe: cm.vibe_tag,
+                    time: isEn ? "Just now" : "Baru saja",
+                    text: cm.body,
+                  },
+                ],
+              }
+        )
+      );
+      setCommentInputs((prev) => ({ ...prev, [storyId]: "" }));
+      setCommentFeedbacks((prev) => {
+        const copy = { ...prev };
+        delete copy[storyId];
+        return copy;
+      });
+    } catch (err) {
+      setCommentFeedbacks((prev) => ({
+        ...prev,
+        [storyId]: {
+          ok: false,
+          text: err instanceof Error ? err.message : isEn ? "Unable to reach the server." : "Gagal terhubung ke server.",
+        },
+      }));
+    } finally {
+      setCommentSending((prev) => ({ ...prev, [storyId]: false }));
+    }
   };
 
   const categories = [
@@ -354,6 +389,18 @@ export function CeritaSection() {
                                 <span className="text-xs" style={{ color: "var(--text-muted)", fontSize: "0.68rem" }}>
                                   {cm.time}
                                 </span>
+                                {!st.isPlaceholder && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setReportTarget({ storyId: cm.id, title: cm.text.slice(0, 80), targetType: "comment" })
+                                    }
+                                    className="underline hover:opacity-80"
+                                    style={{ color: "var(--danger-text)", background: "none", border: "none", padding: 0, fontSize: "0.68rem" }}
+                                  >
+                                    {isEn ? "Report" : "Laporkan"}
+                                  </button>
+                                )}
                               </div>
                             </div>
                             <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
@@ -364,6 +411,11 @@ export function CeritaSection() {
                       )}
                     </div>
 
+                    {st.isPlaceholder ? (
+                      <p className="pt-2 border-t text-xs font-bold" style={{ borderColor: "var(--border-soft)", color: "var(--text-muted)" }}>
+                        {isEn ? "This is an example story, so replies are turned off." : "Ini cerita contoh, jadi balasan dinonaktifkan."}
+                      </p>
+                    ) : (
                     <div className="pt-2 border-t space-y-2" style={{ borderColor: "var(--border-soft)" }}>
                       <div className="flex flex-wrap sm:flex-nowrap gap-1.5">
                         <select
@@ -399,10 +451,11 @@ export function CeritaSection() {
                         <button
                           type="button"
                           onClick={() => handleCommentSubmit(st.id)}
+                          disabled={commentSending[st.id]}
                           className="btn-primary tap-target text-xs"
                           style={{ minHeight: "36px", padding: "0.35rem 0.75rem" }}
                         >
-                          {isEn ? "Post" : "Kirim"}
+                          {commentSending[st.id] ? "..." : isEn ? "Post" : "Kirim"}
                         </button>
                       </div>
                       {fb && (
@@ -419,6 +472,7 @@ export function CeritaSection() {
                         </div>
                       )}
                     </div>
+                    )}
                   </div>
                 </div>
               </article>
