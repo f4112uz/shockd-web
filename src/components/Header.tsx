@@ -194,19 +194,10 @@ export function Header() {
             <a
               href="/guidelines"
               onClick={(e) => handleNav(e, "guidelines")}
-              className="btn-secondary tap-target text-xs"
-              style={{ minHeight: "36px", padding: "0.25rem 0.7rem" }}
+              className="hidden sm:inline-flex items-center text-xs font-bold px-2 hover:underline underline-offset-2"
+              style={{ minHeight: "36px", color: "var(--text-secondary)" }}
             >
               {t.btnGuidelines}
-            </a>
-
-            <a
-              href="/talent-pool"
-              onClick={(e) => handleNav(e, "talent-pool")}
-              className="btn-primary tap-target text-xs"
-              style={{ minHeight: "36px", padding: "0.25rem 0.85rem" }}
-            >
-              {t.btnTalentTop}
             </a>
 
             <button

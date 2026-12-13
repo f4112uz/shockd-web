@@ -126,7 +126,7 @@ export function TalentPoolSection() {
             <p className="text-sm max-w-md mx-auto" style={{ color: "var(--text-secondary)" }}>
               {isEn
                 ? "Publish your short profile and top skills here so partner recruiters can reach out directly!"
-                : "Pajang profil singkat dan keahlian utama lu di sini supaya rekruter dan HR Partner bisa langsung menghubungi lu!"}
+                : "Pajang profil singkat dan keahlian utama kamu di sini supaya rekruter dan HR Partner bisa langsung menghubungi kamu!"}
             </p>
             <div className="flex justify-center gap-2">
               <button type="button" onClick={() => openGatedModal("talent")} className="btn-primary tap-target text-xs">

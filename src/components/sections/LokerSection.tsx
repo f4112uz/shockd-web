@@ -72,7 +72,7 @@ export function LokerSection() {
           </p>
         </div>
         <button type="button" onClick={() => openGatedModal("job")} className="btn-primary tap-target text-sm">
-          {isEn ? "+ Share a Referral Job" : "+ Titip Loker Kantor Baru Lu"}
+          {isEn ? "+ Share a Referral Job" : "+ Titip Loker Kantor Baru Kamu"}
         </button>
       </div>
 
@@ -145,12 +145,12 @@ export function LokerSection() {
         {filtered.length === 0 ? (
           <div className="surface-card p-8 md:col-span-3 text-center space-y-3">
             <h3 className="font-display-fun text-xl font-extrabold">
-              {isEn ? "No Matching Referral Openings" : "Belum Ada Loker yang Pas Sama Filter Lu"}
+              {isEn ? "No Matching Referral Openings" : "Belum Ada Loker yang Pas Sama Filter Kamu"}
             </h3>
             <p className="text-sm max-w-md mx-auto" style={{ color: "var(--text-secondary)" }}>
               {isEn
                 ? "Is your new company hiring? Share an internal referral so laid-off peers can apply directly!"
-                : "Kantor baru lu lagi buka lowongan? Titip di sini dong biar temen-temen alumni layoff bisa langsung di-refer!"}
+                : "Kantor baru kamu lagi buka lowongan? Titip di sini dong biar temen-temen alumni layoff bisa langsung di-refer!"}
             </p>
             <div className="flex justify-center gap-2">
               <button type="button" onClick={() => openGatedModal("job")} className="btn-primary tap-target text-xs">

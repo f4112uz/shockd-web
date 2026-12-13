@@ -515,7 +515,7 @@ export function KalkulatorSection() {
                 </>
               ) : (
                 <>
-                  Selama lu gak tanda tangan surat <em>resign</em>, lu berhak klaim uang tunai 60% dari upah yang
+                  Selama kamu gak tanda tangan surat <em>resign</em>, kamu berhak klaim uang tunai 60% dari upah yang
                   dilaporin ke BPJS (plafon upah Rp 5 juta) selama maksimal 6 bulan sambil nyari gawean baru!
                 </>
               )}

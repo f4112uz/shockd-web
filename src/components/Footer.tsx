@@ -71,7 +71,7 @@ export function Footer() {
         borderColor: "var(--border-color)",
       }}
     >
-      <div className="max-w-6xl mx-auto px-4 py-10 text-xs" style={{ color: "var(--text-secondary)" }}>
+      <div className="max-w-6xl mx-auto px-4 py-10 text-[13px]" style={{ color: "var(--text-secondary)" }}>
         <div className="grid grid-cols-2 md:grid-cols-12 gap-8">
           <div className="col-span-2 md:col-span-4 space-y-3">
             <a href="/" onClick={nav("beranda")} aria-label="shockd">

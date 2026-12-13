@@ -133,7 +133,7 @@ export function GuidelinesSection() {
               <strong>{isEn ? "SAFE TO POST!" : "AMAN SENTOSA!"}</strong>{" "}
               {isEn
                 ? "Your draft contains no explicit company/individual names or scam keywords."
-                : "Kalimat lu bebas dari penyebutan nama terang PT/individu maupun kata kunci scam/pungli."}
+                : "Kalimat kamu bebas dari penyebutan nama terang PT/individu maupun kata kunci scam/pungli."}
             </>
           )}
           {scanResult.status === "issues" && scanResult.issues && (

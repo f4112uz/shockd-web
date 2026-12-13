@@ -9,7 +9,7 @@ export function BreadcrumbBar() {
 
   return (
     <div className="max-w-6xl w-full mx-auto px-4 pt-5">
-      <div className="surface-muted px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="surface-muted px-4 py-2.5 flex flex-wrap items-center gap-2 text-xs">
         <div className="flex items-center gap-2 font-bold">
           <a
             href="/"
@@ -25,7 +25,6 @@ export function BreadcrumbBar() {
           <span>/</span>
           <span style={{ color: "var(--text-primary)" }}>{pageTitle}</span>
         </div>
-        <span style={{ color: "var(--text-muted)" }}>{t.bcHint}</span>
       </div>
     </div>
   );

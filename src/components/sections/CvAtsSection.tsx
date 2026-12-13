@@ -325,7 +325,7 @@ export function CvAtsSection() {
             >
               {isEn
                 ? "Boom! Your casual notes have been transformed into action-verb + metric-driven ATS bullets!"
-                : "Boom! Kalimat santai lu udah disulap jadi bahasa Action-Verb + Metrik terukur yang disukai sistem ATS & HRD!"}
+                : "Boom! Kalimat santai kamu udah disulap jadi bahasa Action-Verb + Metrik terukur yang disukai sistem ATS & HRD!"}
             </div>
           )}
         </div>

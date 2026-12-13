@@ -64,7 +64,7 @@ export const I18N = {
     heroChecklistLink: "Lihat Checklist 30 Hari ->",
     starterPackTitle: "3 Langkah Penting Saat Dipanggil HR",
     hubTitle: "Alat Bantu Pemulihan Karier & Hak PHK",
-    hubSubtitle: "Seluruh alat bantu di bawah diproses langsung di browser untuk menjaga privasi datamu.",
+    hubSubtitle: "Pilih sesuai kebutuhanmu sekarang: hitung hak, siapkan dokumen, atau cari dukungan komunitas.",
     hubBadge: "TOOLS SIAP PAKAI",
     card1Title: "Kalkulator Pesangon & PKWT",
     card1Desc:
@@ -151,7 +151,7 @@ export const I18N = {
     calcCopyBtn: "Copy Hitungan Buat Nego HR",
     runwayHeading: "Simulasi Ketahanan Tabungan (Runway)",
     runwaySub:
-      "Otomatis terhubung dengan hasil pesangon lu. Cek berapa bulan tabungan + pesangon bertahan di Mode Normal vs Mode Hemat!",
+      "Otomatis terhubung dengan hasil pesangon kamu. Cek berapa bulan tabungan + pesangon bertahan di Mode Normal vs Mode Hemat!",
     runwayBadge: "SIMULASI DANA DARURAT",
     runwaySavLabel: "Tabungan Pribadi Saat Ini (Rp)",
     runwaySavHint: "Di luar uang pesangon & JKP",
@@ -177,7 +177,7 @@ export const I18N = {
     decoderCopyBtn: "Copy Template Balasan Ini",
     atsHeading: "Generator CV Ramah ATS (Auto-Lolos Robot Rekruter)",
     atsFullSubtitle:
-      'Isi data singkat di kiri dan klik "Optimalkan Kalimat ke Format ATS". Semua fitur CV Generator ATS terbuka 100% gratis dan diproses langsung di browser lu.',
+      'Isi data singkat di kiri dan klik "Optimalkan Kalimat ke Format ATS". Semua fitur CV Generator ATS terbuka 100% gratis dan diproses langsung di browser kamu.',
     atsFormTitle: "Data Profil & Pengalaman CV",
     atsMagicBtn: "Optimalkan Kalimat ke Format ATS",
     atsNameLabel: "Nama Lengkap",
@@ -193,7 +193,7 @@ export const I18N = {
     atsEduLabel: "Pendidikan Terakhir",
     atsAvailLabel: "Ketersediaan Join (Nilai Plus!)",
     atsSkillsLabel: "Skill Utama & Tools (Pisahkan dengan koma)",
-    atsPrivacyNote: "100% Gratis & Terbuka: Data CV diproses lokal di browser lu (Tanpa Login)",
+    atsPrivacyNote: "100% Gratis & Terbuka: Data CV diproses lokal di browser kamu (Tanpa Login)",
     atsPrivacyBadge: "Proteksi Privasi CV",
     atsPrintBtn: "Cetak / Simpan PDF (Format Bersih ATS)",
     atsCopyBtn: "Copy Teks CV (Plain Text)",
@@ -204,7 +204,7 @@ export const I18N = {
     guideProgressLabel: "Progres Checklist Kamu:",
     waitlistHeading: "Komunitas Spill aja!, Loker Ordal & Bursa Talent",
     wlTopSub:
-      "Saat ini kami sedang menjalankan tahap validasi awal untuk memastikan semua alat bantu utama benar-benar bermanfaat. Pilih fitur komunitas yang paling lo tunggu di bawah!",
+      "Saat ini kami sedang menjalankan tahap validasi awal untuk memastikan semua alat bantu utama benar-benar bermanfaat. Pilih fitur komunitas yang paling kamu tunggu di bawah!",
     wlStatusBadge: "TAHAP VALIDASI KOMUNITAS",
     wlFeat2Tag: "Jalur Referral",
     wlFeat2Title: "Loker Jalur Orang Dalem",
@@ -217,7 +217,7 @@ export const I18N = {
     wlVoteBtnLabel: "Vote Fitur Ini",
     wlFormTitle: "Daftar Akses Awal Loker Ordal & Bursa Talent",
     wlFormSub:
-      "Tinggalkan email dan bidang spesialisasi lu di bawah untuk masuk daftar prioritas saat fitur komunitas dan Bursa Talent resmi dibuka.",
+      "Tinggalkan email dan bidang spesialisasi kamu di bawah untuk masuk daftar prioritas saat fitur komunitas dan Bursa Talent resmi dibuka.",
     wlRoleLabel: "Spesialisasi / Role Utama",
     wlSubmitBtn: "Masuk Waitlist Gratis",
     spillHeading: "Spill aja! & Cara Bangkit (100% Anonim)",
@@ -345,7 +345,7 @@ export const I18N = {
     heroChecklistLink: "View 30-Day Checklist ->",
     starterPackTitle: "First-Hour HR Call Starter Pack (Stay Calm!)",
     hubTitle: "Choose the Recovery Tool You Need Right Now",
-    hubSubtitle: "Every tool below runs directly in your browser to keep your personal data private.",
+    hubSubtitle: "Pick what you need right now: calculate your rights, prepare documents, or find community support.",
     hubBadge: "READY-TO-USE TOOLS",
     card1Title: "Severance & PKWT Calculator",
     card1Desc:

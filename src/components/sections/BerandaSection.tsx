@@ -185,6 +185,61 @@ export function BerandaSection() {
     },
   ];
 
+  const pasal37Link = (
+    <a
+      href="https://jdih.kemnaker.go.id/berita/detail/pelindungan-hak-pekerja-oleh-sebab-penolakan-mutasi-membuat-perusahaan-melakukan-pemutusan-hubungan-kerja"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline font-bold"
+    >
+      {lang === "en" ? "Art. 37 PP 35/2021" : "Pasal 37 PP 35/2021"}
+    </a>
+  );
+
+  const heroSteps: Array<{ title: string; body: React.ReactNode }> =
+    lang === "en"
+      ? [
+          {
+            title: "Don't sign a voluntary resignation",
+            body: "If you're asked to resign during efficiency layoffs, you lose your severance and the 6-month JKP cash benefit.",
+          },
+          {
+            title: "Check the 14-day notice",
+            body: <>Under {pasal37Link}, written notice is due at least 14 working days before your last day (7 during probation).</>,
+          },
+          {
+            title: "Back up your documents now",
+            body: "Download your contract, last 6 payslips, and leave balance before email or HRIS access is cut.",
+          },
+        ]
+      : [
+          {
+            title: "Jangan tanda tangan resign sukarela",
+            body: "Kalau diminta resign saat efisiensi, hak pesangon dan manfaat tunai JKP 6 bulan otomatis gugur.",
+          },
+          {
+            title: "Cek pemberitahuan H-14",
+            body: <>Menurut {pasal37Link}, surat PHK wajib diberikan minimal 14 hari kerja sebelum hari terakhir (7 hari saat probation).</>,
+          },
+          {
+            title: "Amankan dokumen sekarang",
+            body: "Unduh kontrak kerja, 6 slip gaji terakhir, dan bukti sisa cuti sebelum akses email atau HRIS ditutup.",
+          },
+        ];
+
+  const toolGroups: Array<{ title: string; targets: PageId[] }> =
+    lang === "en"
+      ? [
+          { title: "Calculate your rights", targets: ["kalkulator", "runway"] },
+          { title: "Prepare documents", targets: ["cv-ats", "hukum", "kamus-hr"] },
+          { title: "Community", targets: ["cerita", "loker", "talent-pool"] },
+        ]
+      : [
+          { title: "Hitung hakmu", targets: ["kalkulator", "runway"] },
+          { title: "Siapkan dokumen", targets: ["cv-ats", "hukum", "kamus-hr"] },
+          { title: "Komunitas", targets: ["cerita", "loker", "talent-pool"] },
+        ];
+
   const marqueeItems =
     lang === "en"
       ? [
@@ -248,15 +303,10 @@ export function BerandaSection() {
             </div>
           </div>
 
-          <div
-            className="lg:col-span-5 surface-muted p-5 space-y-3"
-            style={{ borderStyle: "dashed", borderWidth: "2px", borderColor: "var(--border-color)" }}
-          >
+          <div className="lg:col-span-5 surface-muted p-5 md:p-6 space-y-4" style={{ borderColor: "var(--border-soft)" }}>
             <div className="flex items-center justify-between gap-3">
-              <h2 className="font-display-fun text-lg font-extrabold" style={{ color: "var(--accent-primary)" }}>
-                {t.starterPackTitle}
-              </h2>
-              <svg className="float-illustration shrink-0" width="64" height="54" viewBox="0 0 80 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <h2 className="font-display-fun text-lg font-extrabold">{t.starterPackTitle}</h2>
+              <svg className="float-illustration shrink-0" width="52" height="44" viewBox="0 0 80 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <rect x="6" y="14" width="44" height="36" rx="8" fill="#FFFFFF" stroke="#292524" strokeWidth="2.5" />
                 <path d="M14 26H38M14 34H30" stroke="#292524" strokeWidth="2.5" strokeLinecap="round" />
                 <circle cx="56" cy="24" r="14" fill="#DCFCE7" stroke="#14532D" strokeWidth="2.5" />
@@ -265,50 +315,25 @@ export function BerandaSection() {
                 <path d="M68 46H72C74.2 46 76 47.8 76 50V52C76 54.2 74.2 56 72 56H68" stroke="#292524" strokeWidth="2.5" />
               </svg>
             </div>
-
-            {lang === "en" ? (
-              <ol className="list-decimal list-inside space-y-2.5 text-sm" style={{ color: "var(--text-secondary)" }}>
-                <li>
-                  <strong>Never get pressured into writing a voluntary resignation letter:</strong> If the company is doing efficiency layoffs but asks you to resign &quot;for your CV reputation&quot;, your statutory severance and 6-month JKP cash benefits are forfeited.
-                </li>
-                <li>
-                  <strong>Check the 14-business-day notice rule:</strong> Under{" "}
-                  <a
-                    href="https://jdih.kemnaker.go.id/berita/detail/pelindungan-hak-pekerja-oleh-sebab-penolakan-mutasi-membuat-perusahaan-melakukan-pemutusan-hubungan-kerja"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline font-bold"
+            <ol className="space-y-4">
+              {heroSteps.map((step, i) => (
+                <li key={i} className="flex gap-3.5">
+                  <span
+                    className="font-display-fun font-extrabold text-2xl leading-none shrink-0 w-7"
+                    style={{ color: "var(--accent-primary)" }}
+                    aria-hidden="true"
                   >
-                    Article 37 of PP No. 35/2021 (JDIH Kemnaker)
-                  </a>
-                  , written termination notice must be delivered at least 14 business days before the effective date (or 7 days during probation).
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-bold text-sm leading-snug">{step.title}</p>
+                    <p className="text-[13px] leading-relaxed mt-1" style={{ color: "var(--text-secondary)" }}>
+                      {step.body}
+                    </p>
+                  </div>
                 </li>
-                <li>
-                  <strong>Back up your records before access is revoked:</strong> Download your employment contract, last 6 months of payslips, and screenshot remaining leave balances to your personal phone before Slack or work email gets locked.
-                </li>
-              </ol>
-            ) : (
-              <ol className="list-decimal list-inside space-y-2.5 text-sm" style={{ color: "var(--text-secondary)" }}>
-                <li>
-                  <strong>Jangan menandatangani surat resign sukarela:</strong> Jika perusahaan melakukan efisiensi lalu memintamu mengajukan resign sendiri, hak pesangon dan manfaat tunai JKP 6 bulan otomatis gugur.
-                </li>
-                <li>
-                  <strong>Cek surat pemberitahuan H-14:</strong> Berdasarkan{" "}
-                  <a
-                    href="https://jdih.kemnaker.go.id/berita/detail/pelindungan-hak-pekerja-oleh-sebab-penolakan-mutasi-membuat-perusahaan-melakukan-pemutusan-hubungan-kerja"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline font-bold"
-                  >
-                    Pasal 37 PP No. 35 Tahun 2021 (JDIH Kemnaker)
-                  </a>
-                  , surat PHK wajib dikasih minimal 14 hari kerja sebelum hari terakhir (atau 7 hari kalau masih <em>probation</em>).
-                </li>
-                <li>
-                  <strong>Amankan dokumen penting lebih awal:</strong> <em>Download</em> kontrak kerja, slip gaji 6 bulan terakhir, serta bukti sisa cuti ke perangkat pribadi sebelum akses email atau portal HRIS dinonaktifkan.
-                </li>
-              </ol>
-            )}
+              ))}
+            </ol>
           </div>
         </div>
       </div>
@@ -332,37 +357,46 @@ export function BerandaSection() {
               {t.hubSubtitle}
             </p>
           </div>
-          <span className="badge-placeholder">{t.hubBadge}</span>
         </div>
 
-        <div className="editorial-index-list">
-          {hubItems.map((item) => (
-            <button
-              key={item.target}
-              type="button"
-              onClick={() => switchPage(item.target)}
-              className="editorial-index-row"
-            >
-              <span
-                className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-                style={{ backgroundColor: item.bg, color: item.color, border: "1px solid var(--border-soft)" }}
-                aria-hidden="true"
-              >
-                {item.icon}
-              </span>
-              <div>
-                <div className="font-display-fun text-xl md:text-2xl font-extrabold">{item.title}</div>
-                <div className="text-sm mt-0.5" style={{ color: "var(--text-secondary)" }}>
-                  {item.desc}
-                </div>
-              </div>
-              <span
-                className="hidden sm:inline-flex items-center gap-2 meta-caps"
-                style={item.accentBadge ? { color: "var(--accent-primary)" } : undefined}
-              >
-                <span>{item.badge}</span> &rarr;
-              </span>
-            </button>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          {toolGroups.map((group) => (
+            <div key={group.title} className="flex flex-col gap-3">
+              <h3 className="meta-caps">{group.title}</h3>
+              {group.targets.map((target) => {
+                const item = hubItems.find((h) => h.target === target)!;
+                const featured = target === "kalkulator";
+                return (
+                  <button
+                    key={target}
+                    type="button"
+                    onClick={() => switchPage(target)}
+                    className={`surface-card tool-card ${featured ? "tool-card-featured md:flex-1" : ""}`}
+                    style={featured ? { minHeight: "190px", justifyContent: "space-between" } : undefined}
+                  >
+                    <span
+                      className="tool-icon"
+                      style={
+                        featured
+                          ? { backgroundColor: "rgba(255,255,255,0.18)", color: "var(--accent-text)" }
+                          : { backgroundColor: item.bg, color: item.color }
+                      }
+                      aria-hidden="true"
+                    >
+                      {item.icon}
+                    </span>
+                    <span className="block">
+                      <span className={`font-display-fun font-extrabold block ${featured ? "text-2xl" : "text-lg"}`}>
+                        {item.title} <span aria-hidden="true">&rarr;</span>
+                      </span>
+                      <p className="text-sm mt-1 leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                        {item.desc}
+                      </p>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           ))}
         </div>
       </div>
@@ -379,7 +413,6 @@ export function BerandaSection() {
                 : "Dirancang supaya kamu bisa hitung hak dan siapkan dokumen dengan tenang sebelum negosiasi dengan HR."}
             </p>
           </div>
-          <span className="badge-verified">{lang === "en" ? "PRIVACY FIRST" : "PRIVASI TERJAGA"}</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -397,10 +430,28 @@ export function BerandaSection() {
         </div>
       </div>
 
-      <div className="flex justify-center">
-        <a href="/faq" onClick={(e) => handleNav(e, "faq")} className="text-sm font-bold underline">
-          {lang === "en" ? "Have questions? See all FAQ →" : "Ada pertanyaan? Lihat semua FAQ →"}
-        </a>
+      <div
+        className="surface-card p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5"
+        style={{ background: "var(--ticker-bg)", color: "var(--ticker-ink)", borderColor: "transparent" }}
+      >
+        <div className="space-y-1">
+          <h2 className="font-serif-editorial text-2xl md:text-3xl font-extrabold">
+            {lang === "en" ? "Start by knowing what you're owed." : "Mulai dari tahu hakmu."}
+          </h2>
+          <p className="text-sm" style={{ opacity: 0.8 }}>
+            {lang === "en"
+              ? "Free, no login, and your salary never leaves your device."
+              : "Gratis, tanpa login, dan nominal gajimu tidak pernah keluar dari perangkatmu."}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-4 shrink-0">
+          <a href="/kalkulator" onClick={(e) => handleNav(e, "kalkulator")} className="btn-primary tap-target">
+            {lang === "en" ? "Calculate severance" : "Hitung pesangon"}
+          </a>
+          <a href="/faq" onClick={(e) => handleNav(e, "faq")} className="text-sm font-bold underline">
+            {lang === "en" ? "Read the FAQ" : "Baca FAQ"}
+          </a>
+        </div>
       </div>
     </section>
   );

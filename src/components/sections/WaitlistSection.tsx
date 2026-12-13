@@ -27,7 +27,7 @@ export function WaitlistSection() {
       setVoteFeedback(
         isEn
           ? 'Thanks for voting! Your vote for "Internal Referral Job Board" has been noted.'
-          : 'Makasih suaranya! Pilihan lu untuk "Loker Orang Dalem" udah dicatat buat prioritas pengembangan berikutnya.'
+          : 'Makasih suaranya! Pilihan kamu untuk "Loker Orang Dalem" udah dicatat buat prioritas pengembangan berikutnya.'
       );
     } else {
       if (votedTalent) return;
@@ -36,7 +36,7 @@ export function WaitlistSection() {
       setVoteFeedback(
         isEn
           ? 'Thanks for voting! Your vote for "0-Day Notice Talent Pool" has been noted.'
-          : 'Makasih suaranya! Pilihan lu untuk "Bursa Talent" udah dicatat buat prioritas pengembangan berikutnya.'
+          : 'Makasih suaranya! Pilihan kamu untuk "Bursa Talent" udah dicatat buat prioritas pengembangan berikutnya.'
       );
     }
   };
@@ -50,7 +50,7 @@ export function WaitlistSection() {
         ok: false,
         text: isEn
           ? "Please enter a valid active email and your main specialization first."
-          : "Isi email aktif dan spesialisasi lu dulu ya biar kami bisa kabari pas dibuka!",
+          : "Isi email aktif dan spesialisasi kamu dulu ya biar kami bisa kabari pas dibuka!",
       });
       return;
     }
@@ -179,7 +179,7 @@ export function WaitlistSection() {
               type="email"
               id="waitlistEmailInput"
               className="input-field text-sm"
-              placeholder={isEn ? "you@email.com" : "nama.lu@email.com"}
+              placeholder={isEn ? "you@email.com" : "nama.kamu@email.com"}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

@@ -243,7 +243,7 @@ export function JobModal() {
             </div>
             <div>
               <label htmlFor="jobReferrerInput" className="block text-xs font-bold mb-1">
-                {isEn ? "Your Alias (Referrer)" : "Nama Samaran Lu (Si Orang Dalem)"}
+                {isEn ? "Your Alias (Referrer)" : "Nama Samaran Kamu (Si Orang Dalem)"}
               </label>
               <input
                 type="text"

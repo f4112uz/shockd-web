@@ -71,7 +71,7 @@ export const LAYOFF_REASONS: LayoffReasonOption[] = [
     up: 1,
     upmk: 1,
     pasal: "Pasal 42 ayat (2)",
-    labelId: "Diakuisisi, syarat kerja berubah & lu ogah lanjut (1x UP + 1x UPMK + UPH [UU 27/2026])",
+    labelId: "Diakuisisi, syarat kerja berubah & kamu ogah lanjut (1x UP + 1x UPMK + UPH [UU 27/2026])",
     labelEn: "Acquisition with changed terms & you decline (1x UP + 1x UPMK + UPH [Law 27/2026])",
   },
   {
@@ -421,7 +421,7 @@ export const HR_DECODER_ITEMS: HrDecoderItem[] = [
     quote_en:
       '"Just sign a voluntary resignation letter so your reputation and background check at your next company stay clean."',
     meaning:
-      "Arti Sebenarnya: Kantor lagi berusaha menghindari kewajiban bayar Uang Pesangon (UP) dan UPMK menurut PP 35/2021. Kalau lu tanda tangan surat resign, secara hukum lu keluar atas kemauan sendiri dan otomatis kehilangan hak pesangon maupun klaim uang tunai JKP BPJS 6 bulan.",
+      "Arti Sebenarnya: Kantor lagi berusaha menghindari kewajiban bayar Uang Pesangon (UP) dan UPMK menurut PP 35/2021. Kalau kamu tanda tangan surat resign, secara hukum kamu keluar atas kemauan sendiri dan otomatis kehilangan hak pesangon maupun klaim uang tunai JKP BPJS 6 bulan.",
     meaning_en:
       "What It Actually Means: The company is trying to avoid paying statutory Severance Pay (UP) and Tenure Pay (UPMK) under PP 35/2021. Signing a resignation letter legally classifies your exit as voluntary, forfeiting both severance and 6 months of JKP cash benefits.",
     reply:
@@ -451,7 +451,7 @@ export const HR_DECODER_ITEMS: HrDecoderItem[] = [
     quote: "Cara Chat Senior / Teman Buat Minta Internal Referral Tanpa Kelihatan Ngemis",
     quote_en: "How to Message a Former Colleague or Senior for an Internal Referral Professionally",
     meaning:
-      'Kunci Utama: Jangan cuma kirim "Bro ada loker ga?". Langsung sebut posisi spesifik yang lagi buka di kantornya, cantumin 2 kalimat pencapaian lu, dan lampirkan CV ATS yang udah rapi.',
+      'Kunci Utama: Jangan cuma kirim "Bro ada loker ga?". Langsung sebut posisi spesifik yang lagi buka di kantornya, cantumin 2 kalimat pencapaian kamu, dan lampirkan CV ATS yang udah rapi.',
     meaning_en:
       'Key Strategy: Never just ask "Any jobs open?". Name the exact open role at their company, highlight 2 concrete achievements, and attach your clean ATS-friendly CV.',
     reply:
@@ -465,7 +465,7 @@ export const HR_DECODER_ITEMS: HrDecoderItem[] = [
     quote: 'Cara Jawab Pertanyaan: "Kenapa Kamu Keluar dari Perusahaan Sebelumnya?"',
     quote_en: 'How to Answer: "Why Did You Leave Your Previous Company?"',
     meaning:
-      "Kunci Utama: Jawab dengan tenang, singkat, tanpa menjelekkan kantor lama, lalu langsung belokkan pembicaraan ke kesiapan lu bekerja (Immediately Available) dan pencapaian lu.",
+      "Kunci Utama: Jawab dengan tenang, singkat, tanpa menjelekkan kantor lama, lalu langsung belokkan pembicaraan ke kesiapan kamu bekerja (Immediately Available) dan pencapaian kamu.",
     meaning_en:
       "Key Strategy: Keep it calm, brief, and objective without badmouthing your former employer, then pivot immediately to your past results and zero-notice availability.",
     reply:
@@ -482,7 +482,7 @@ export const INITIAL_CHECKLIST_ITEMS: ChecklistItem[] = [
     phase_en: "Week 1: Hit the Brakes First!",
     title: "Jangan Mau Disuruh Tulis Surat Resign Kalau Sebenernya Di-Layoff",
     title_en: "Never Sign a Voluntary Resignation Letter If You Are Being Laid Off",
-    desc: "Ini jebakan paling klasik. Pastikan dokumennya tertulis Surat Pemberitahuan PHK atau Perjanjian Bersama (PB), bukan pengunduran diri sukarela biar pesangon & JKP 6 bulan lu aman.",
+    desc: "Ini jebakan paling klasik. Pastikan dokumennya tertulis Surat Pemberitahuan PHK atau Perjanjian Bersama (PB), bukan pengunduran diri sukarela biar pesangon & JKP 6 bulan kamu aman.",
     desc_en:
       "Make sure the document is an official Termination Notice or Mutual Agreement (PB), never a voluntary resignation, so your severance and 6-month JKP cash benefits stay protected.",
     done: true,
@@ -493,7 +493,7 @@ export const INITIAL_CHECKLIST_ITEMS: ChecklistItem[] = [
     phase_en: "Week 1: Hit the Brakes First!",
     title: "Selamatkan Slip Gaji, Kontrak, & Bukti Sisa Cuti ke HP Pribadi",
     title_en: "Back Up Payslips, Employment Contract & Leave Balances to Your Personal Device",
-    desc: "Sebelum akun email kantor dan HRIS lu tiba-tiba ke-lock pas kelar meeting, download semua PDF slip gaji 6 bulan terakhir dan kontrak kerja lu.",
+    desc: "Sebelum akun email kantor dan HRIS kamu tiba-tiba ke-lock pas kelar meeting, download semua PDF slip gaji 6 bulan terakhir dan kontrak kerja kamu.",
     desc_en:
       "Before your work email and HRIS portal get locked after the meeting, download your last 6 months of PDF payslips, contract, and remaining leave balance.",
     done: true,
@@ -504,7 +504,7 @@ export const INITIAL_CHECKLIST_ITEMS: ChecklistItem[] = [
     phase_en: "Week 2: Secure Statutory Benefits",
     title: "Tagih Tanda Terima Laporan PHK Disnaker dari HR",
     title_en: "Request the Disnaker Termination Report Receipt from HR",
-    desc: "Buat nyairin uang saku JKP BPJS Ketenagakerjaan, lu wajib punya bukti PHK plus tanda terima laporan PHK dari Disnaker atau Akta Perjanjian Bersama.",
+    desc: "Buat nyairin uang saku JKP BPJS Ketenagakerjaan, kamu wajib punya bukti PHK plus tanda terima laporan PHK dari Disnaker atau Akta Perjanjian Bersama.",
     desc_en:
       "To claim JKP BPJS Ketenagakerjaan monthly cash benefits, you need formal proof of termination plus the Manpower Office (Disnaker) report receipt or signed Mutual Agreement.",
     done: false,
@@ -537,7 +537,7 @@ export const INITIAL_CHECKLIST_ITEMS: ChecklistItem[] = [
     phase_en: "Weeks 3 - 4: Cashflow Defense Mode",
     title: "Poles CV & Berburu Loker Jalur Orang Dalem",
     title_en: "Polish Your ATS CV & Tap Into Internal Referral Networks",
-    desc: "Ga usah malu pasang status Open to Work atau japri temen komunitas. Kena efisiensi itu masalah bisnis kantor, bukan karena skill lu jelek!",
+    desc: "Ga usah malu pasang status Open to Work atau japri temen komunitas. Kena efisiensi itu masalah bisnis kantor, bukan karena skill kamu jelek!",
     desc_en:
       "Do not hesitate to reach out to former colleagues for internal referrals. Being impacted by company restructuring reflects business conditions, not your capabilities.",
     done: false,
