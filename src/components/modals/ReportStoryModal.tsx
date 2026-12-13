@@ -30,6 +30,7 @@ export function ReportStoryModal() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           storyId: reportTarget.storyId,
+          targetType: reportTarget.targetType || "story",
           reason,
           details: details.trim(),
           website_url: honeypot,
@@ -114,6 +115,9 @@ export function ReportStoryModal() {
               </option>
               <option value="Tuduhan pidana / fitnah rawan UU ITE">
                 Tuduhan pidana / fitnah rawan UU ITE
+              </option>
+              <option value="Lowongan atau profil palsu / penipuan">
+                Lowongan atau profil palsu / penipuan
               </option>
               <option value="Spam, promosi pinjol/judol, atau tulisan ngaco">
                 Spam, promosi pinjol/judol, atau tulisan ngaco

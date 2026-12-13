@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
 
 export function LokerSection() {
-  const { lang, t, switchPage, jobs, openGatedModal, setJobDetail, jobNotice, spillUser } = useShockd();
+  const { lang, t, switchPage, jobs, openGatedModal, setJobDetail, jobNotice, spillUser, setReportTarget } = useShockd();
   const isEn = lang === "en";
 
   const [deptFilter, setDeptFilter] = useState("all");
@@ -165,9 +165,16 @@ export function LokerSection() {
                 <div className="flex flex-wrap items-center justify-between gap-1">
                   <span className="badge-verified">{jb.dept}</span>
                   {jb.isPlaceholder ? (
-                    <span className="badge-placeholder">[CONTOH MVP]</span>
+                    <span className="badge-placeholder">{isEn ? "Example" : "Contoh"}</span>
                   ) : (
-                    <span className="badge-verified">{isEn ? "Community Verified" : "Terverifikasi"}</span>
+                <button
+                  type="button"
+                  onClick={() => setReportTarget({ storyId: jb.id, title: `${jb.title} - ${jb.company}`, targetType: "job" })}
+                  className="underline hover:opacity-80 text-[11px] font-bold"
+                  style={{ color: "var(--danger-text)", background: "none", border: "none", padding: 0 }}
+                >
+                  {isEn ? "Report" : "Laporkan"}
+                </button>
                   )}
                 </div>
                 <h3 className="font-display-fun font-extrabold text-lg leading-snug">{jb.title}</h3>
@@ -192,8 +199,8 @@ export function LokerSection() {
                     bodyTitle: `${isEn ? "Note from Referrer" : "Pesan dari Orang Dalem"} (${jb.referrer}):`,
                     body: jb.notes,
                     footerNote: isEn
-                      ? `Member Access (${memberLabel}): Send your ATS CV via the encrypted referral relay for this opening.`
-                      : `Akses Member Terbuka (${memberLabel}): Silakan kirim CV ATS kamu ke jalur referral terenkripsi untuk posisi ini.`,
+                      ? `Member Access (${memberLabel}): Prepare your ATS CV for this opening. Sending your CV directly to the referrer through shockd is coming soon.`
+                      : `Akses Member (${memberLabel}): Siapkan CV ATS kamu untuk posisi ini. Fitur kirim CV langsung ke orang dalem lewat shockd segera hadir.`,
                   })
                 }
                 className="btn-secondary tap-target w-full text-xs"

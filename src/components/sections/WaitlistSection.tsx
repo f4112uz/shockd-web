@@ -1,17 +1,37 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
 
 export function WaitlistSection() {
   const { lang, t } = useShockd();
   const isEn = lang === "en";
 
-  const [lokerVotes, setLokerVotes] = useState(92);
-  const [talentVotes, setTalentVotes] = useState(115);
+  const [lokerVotes, setLokerVotes] = useState(0);
+  const [talentVotes, setTalentVotes] = useState(0);
   const [votedLoker, setVotedLoker] = useState(false);
   const [votedTalent, setVotedTalent] = useState(false);
   const [voteFeedback, setVoteFeedback] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("shockd_votes") || "{}");
+      setVotedLoker(Boolean(saved.loker));
+      setVotedTalent(Boolean(saved.talent));
+    } catch {
+      // ignore storage errors
+    }
+    fetch("/api/vote")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data?.votes) return;
+        setLokerVotes(Number(data.votes.loker) || 0);
+        setTalentVotes(Number(data.votes.talent) || 0);
+      })
+      .catch(() => {
+        // keep zero counts
+      });
+  }, []);
 
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
@@ -19,25 +39,37 @@ export function WaitlistSection() {
   const [submitting, setSubmitting] = useState(false);
   const [formFeedback, setFormFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const handleVote = (which: "loker" | "talent") => {
-    if (which === "loker") {
-      if (votedLoker) return;
-      setVotedLoker(true);
-      setLokerVotes((n) => n + 1);
-      setVoteFeedback(
-        isEn
-          ? 'Thanks for voting! Your vote for "Internal Referral Job Board" has been noted.'
-          : 'Makasih suaranya! Pilihan kamu untuk "Loker Orang Dalem" udah dicatat buat prioritas pengembangan berikutnya.'
-      );
-    } else {
-      if (votedTalent) return;
-      setVotedTalent(true);
-      setTalentVotes((n) => n + 1);
-      setVoteFeedback(
-        isEn
-          ? 'Thanks for voting! Your vote for "0-Day Notice Talent Pool" has been noted.'
-          : 'Makasih suaranya! Pilihan kamu untuk "Bursa Talent" udah dicatat buat prioritas pengembangan berikutnya.'
-      );
+  const handleVote = async (which: "loker" | "talent") => {
+    if (which === "loker" ? votedLoker : votedTalent) return;
+    const setVoted = which === "loker" ? setVotedLoker : setVotedTalent;
+    const setCount = which === "loker" ? setLokerVotes : setTalentVotes;
+    setVoted(true);
+    setCount((n) => n + 1);
+    try {
+      const saved = JSON.parse(localStorage.getItem("shockd_votes") || "{}");
+      localStorage.setItem("shockd_votes", JSON.stringify({ ...saved, [which]: true }));
+    } catch {
+      // ignore storage errors
+    }
+    const label =
+      which === "loker"
+        ? isEn ? "Internal Referral Job Board" : "Loker Orang Dalem"
+        : isEn ? "0-Day Notice Talent Pool" : "Bursa Talent";
+    setVoteFeedback(
+      isEn
+        ? `Thanks for voting! Your vote for "${label}" has been counted.`
+        : `Makasih suaranya! Pilihan kamu untuk "${label}" sudah dihitung buat prioritas pengembangan berikutnya.`
+    );
+    try {
+      const res = await fetch("/api/vote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ feature: which }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && typeof data.votes === "number") setCount(data.votes);
+    } catch {
+      // keep optimistic count
     }
   };
 

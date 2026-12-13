@@ -226,3 +226,59 @@ alter table public.contact_messages enable row level security;
 create policy "Hanya Admin bisa membaca dan memproses pesan kontak"
   on public.contact_messages for all
   using (public.is_admin());
+
+-- 10. Target laporan (cerita / loker / talent)
+alter table public.story_reports
+  add column if not exists target_type text not null default 'story'
+  check (target_type in ('story', 'job', 'talent'));
+
+-- 11. Reaksi emoji cerita (atomik, hanya untuk cerita berstatus approved)
+create or replace function public.react_to_story(p_story uuid, p_emoji text, p_delta integer)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  d integer := case when p_delta > 0 then 1 else -1 end;
+  r public.stories%rowtype;
+begin
+  if p_emoji not in ('like', 'love', 'laugh', 'hug') then
+    raise exception 'invalid emoji';
+  end if;
+  update public.stories set
+    likes_count  = case when p_emoji = 'like'  then greatest(0, likes_count + d)  else likes_count end,
+    loves_count  = case when p_emoji = 'love'  then greatest(0, loves_count + d)  else loves_count end,
+    laughs_count = case when p_emoji = 'laugh' then greatest(0, laughs_count + d) else laughs_count end,
+    hugs_count   = case when p_emoji = 'hug'   then greatest(0, hugs_count + d)   else hugs_count end
+  where id = p_story and status = 'approved'
+  returning * into r;
+  if not found then
+    return null;
+  end if;
+  return json_build_object('like', r.likes_count, 'love', r.loves_count, 'laugh', r.laughs_count, 'hug', r.hugs_count);
+end;
+$$;
+
+revoke all on function public.react_to_story(uuid, text, integer) from public, anon, authenticated;
+grant execute on function public.react_to_story(uuid, text, integer) to service_role;
+
+-- 12. Voting fitur waitlist
+create table if not exists public.feature_votes (
+  feature text primary key check (feature in ('loker', 'talent')),
+  votes integer not null default 0
+);
+alter table public.feature_votes enable row level security;
+insert into public.feature_votes (feature, votes) values ('loker', 0), ('talent', 0) on conflict do nothing;
+
+create or replace function public.vote_feature(p_feature text)
+returns integer
+language sql
+security definer
+set search_path = public
+as $$
+  update public.feature_votes set votes = votes + 1 where feature = p_feature returning votes;
+$$;
+
+revoke all on function public.vote_feature(text) from public, anon, authenticated;
+grant execute on function public.vote_feature(text) to service_role;

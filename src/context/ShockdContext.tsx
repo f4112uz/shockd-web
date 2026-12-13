@@ -120,6 +120,12 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
       fetch("/api/talents").then((r) => (r.ok ? r.json() : null)),
     ]).then(([spillRes, jobsRes, talentsRes]) => {
       if (spillRes.status === "fulfilled" && Array.isArray(spillRes.value?.stories) && spillRes.value.stories.length) {
+        let savedReactions: Record<string, Partial<StoryItem["userReactions"]>> = {};
+        try {
+          savedReactions = JSON.parse(localStorage.getItem("shockd_reactions") || "{}");
+        } catch {
+          // ignore malformed storage
+        }
         const live: StoryItem[] = spillRes.value.stories.map((s: Record<string, unknown>) => ({
           id: String(s.id || ""),
           username: String(s.username || "@anonim"),
@@ -135,7 +141,12 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
             laugh: Number(s.laughs_count) || 0,
             hug: Number(s.hugs_count) || 0,
           },
-          userReactions: { like: false, love: false, laugh: false, hug: false },
+          userReactions: {
+            like: Boolean(savedReactions[String(s.id)]?.like),
+            love: Boolean(savedReactions[String(s.id)]?.love),
+            laugh: Boolean(savedReactions[String(s.id)]?.laugh),
+            hug: Boolean(savedReactions[String(s.id)]?.hug),
+          },
           comments: [],
           isPlaceholder: false,
         }));

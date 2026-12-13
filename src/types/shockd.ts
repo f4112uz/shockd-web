@@ -158,4 +158,5 @@ export interface JobDetailModalData {
 export interface ReportTarget {
   storyId: string;
   title: string;
+  targetType?: "story" | "job" | "talent";
 }

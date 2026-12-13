@@ -28,6 +28,39 @@ export function CeritaSection() {
   });
 
   const handleToggleEmoji = (storyId: string, emoji: keyof StoryUserReactions) => {
+    const target = stories.find((st) => st.id === storyId);
+    if (!target) return;
+    const willActivate = !target.userReactions[emoji];
+
+    if (!target.isPlaceholder) {
+      try {
+        const saved = JSON.parse(localStorage.getItem("shockd_reactions") || "{}");
+        saved[storyId] = { ...(saved[storyId] || {}), [emoji]: willActivate };
+        localStorage.setItem("shockd_reactions", JSON.stringify(saved));
+      } catch {
+        // ignore storage errors
+      }
+      fetch("/api/react", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ storyId, emoji, delta: willActivate ? 1 : -1 }),
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (!data?.reactions) return;
+          setStories((prev) =>
+            prev.map((st) =>
+              st.id === storyId
+                ? { ...st, reactions: data.reactions, supportCount: data.reactions.hug }
+                : st
+            )
+          );
+        })
+        .catch(() => {
+          // keep optimistic state
+        });
+    }
+
     setStories((prev) =>
       prev.map((st) => {
         if (st.id !== storyId) return st;
@@ -213,7 +246,11 @@ export function CeritaSection() {
                 <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="badge-verified">{st.category}</span>
-                    <span className="badge-verified">{isEn ? "100% Anonymous" : "100% Anonim"}</span>
+                    {st.isPlaceholder ? (
+                      <span className="badge-placeholder">{isEn ? "Example" : "Contoh"}</span>
+                    ) : (
+                      <span className="badge-verified">{isEn ? "100% Anonymous" : "100% Anonim"}</span>
+                    )}
                   </div>
                   <h3 className="font-serif-editorial text-2xl font-extrabold leading-snug">{st.title}</h3>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold" style={{ color: "var(--text-muted)" }}>
@@ -221,14 +258,16 @@ export function CeritaSection() {
                       <strong style={{ color: "var(--accent-primary)" }}>{st.username || "@anonim"}</strong> &middot;{" "}
                       {st.role}
                     </span>
+                    {!st.isPlaceholder && (
                     <button
                       type="button"
-                      onClick={() => setReportTarget({ storyId: st.id, title: st.title })}
+                      onClick={() => setReportTarget({ storyId: st.id, title: st.title, targetType: "story" })}
                       className="underline hover:opacity-80"
                       style={{ color: "var(--danger-text)", background: "none", border: "none", padding: 0, fontSize: "0.72rem" }}
                     >
                       {isEn ? "Report Post" : "Laporkan"}
                     </button>
+                    )}
                   </div>
                   <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
                     {st.body}

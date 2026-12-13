@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
 
 export function TalentPoolSection() {
-  const { lang, t, switchPage, talents, openGatedModal, setJobDetail, talentNotice, spillUser } = useShockd();
+  const { lang, t, switchPage, talents, openGatedModal, setJobDetail, talentNotice, spillUser, setReportTarget } = useShockd();
   const isEn = lang === "en";
 
   const [deptFilter, setDeptFilter] = useState("all");
@@ -140,7 +140,21 @@ export function TalentPoolSection() {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-1">
                   <span className="badge-verified">{tl.dept}</span>
-                  <span className="badge-placeholder">0-Day Notice</span>
+                  {tl.isPlaceholder ? (
+                    <span className="badge-placeholder">{isEn ? "Example" : "Contoh"}</span>
+                  ) : (
+                    <span className="flex items-center gap-2">
+                      <span className="badge-placeholder">0-Day Notice</span>
+                <button
+                      type="button"
+                      onClick={() => setReportTarget({ storyId: tl.id, title: `${tl.role} - ${tl.name}`, targetType: "talent" })}
+                      className="underline hover:opacity-80 text-[11px] font-bold"
+                      style={{ color: "var(--danger-text)", background: "none", border: "none", padding: 0 }}
+                    >
+                      {isEn ? "Report" : "Laporkan"}
+                    </button>
+                    </span>
+                  )}
                 </div>
                 <h3 className="font-display-fun font-extrabold text-lg leading-snug">{tl.role}</h3>
                 <div className="text-xs font-bold" style={{ color: "var(--accent-primary)" }}>
@@ -164,8 +178,8 @@ export function TalentPoolSection() {
                     bodyTitle: isEn ? "Candidate Summary:" : "Ringkasan Kandidat:",
                     body: tl.bio,
                     footerNote: isEn
-                      ? `Recruiter Access (${memberLabel}): An interview invitation for ${tl.name} can be routed via shockd.id encrypted email relay.`
-                      : `Akses Rekruter Terbuka (${memberLabel}): Undangan interview untuk ${tl.name} siap dikirim melalui relay email terenkripsi shockd.id beserta lampiran CV ATS kandidat.`,
+                      ? `Recruiter Access (${memberLabel}): Sending interview invitations to ${tl.name} directly through shockd is coming soon.`
+                      : `Akses Rekruter (${memberLabel}): Fitur kirim undangan interview langsung ke ${tl.name} lewat shockd segera hadir.`,
                   })
                 }
                 className="btn-secondary tap-target w-full text-xs"
