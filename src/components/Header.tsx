@@ -92,8 +92,19 @@ const NAV_PILLS: NavPillDef[] = [
 ];
 
 export function Header() {
-  const { lang, toggleLang, t, theme, toggleTheme, activePage, switchPage, spillUser, authEmail, signOutMember } =
-    useShockd();
+  const {
+    lang,
+    toggleLang,
+    t,
+    theme,
+    toggleTheme,
+    activePage,
+    switchPage,
+    spillUser,
+    authEmail,
+    signOutMember,
+    setSignUpTarget,
+  } = useShockd();
   const isSignedIn = Boolean(spillUser || authEmail);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -222,6 +233,17 @@ export function Header() {
                   {lang === "en" ? "Sign out" : "Keluar"}
                 </button>
               </span>
+            )}
+
+            {!isSignedIn && (
+              <button
+                type="button"
+                onClick={() => setSignUpTarget("account")}
+                className="btn-primary tap-target text-xs font-bold"
+                style={{ minHeight: "36px", padding: "0.25rem 0.75rem" }}
+              >
+                {lang === "en" ? "Sign in / Sign up" : "Masuk / Daftar"}
+              </button>
             )}
 
             <button

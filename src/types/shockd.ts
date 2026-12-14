@@ -20,7 +20,7 @@ export type PageId =
   | "privasi"
   | "ketentuan";
 
-export type GatedModalTarget = "story" | "job" | "talent" | "comment";
+export type GatedModalTarget = "story" | "job" | "talent" | "comment" | "account";
 
 export interface SpillUser {
   email: string;
