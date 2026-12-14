@@ -291,3 +291,20 @@ create index if not exists comments_story_id_idx on public.comments (story_id, c
 
 -- 14. Fungsi trigger tidak perlu bisa dipanggil lewat RPC publik
 revoke execute on function public.prevent_role_escalation() from public, anon, authenticated;
+
+-- 15. Notifikasi untuk penulis cerita (balasan & emoji). Hanya service role (server) yang bisa mengakses.
+create table if not exists public.notifications (
+  id uuid primary key default gen_random_uuid(),
+  recipient_email text not null,
+  story_id uuid not null references public.stories(id) on delete cascade,
+  kind text not null check (kind in ('reply', 'reaction')),
+  emoji text check (emoji is null or emoji in ('like', 'love', 'laugh', 'hug')),
+  actor_alias text,
+  snippet text,
+  read_at timestamptz,
+  created_at timestamptz not null default now()
+);
+alter table public.notifications enable row level security;
+create index if not exists notifications_recipient_idx on public.notifications (recipient_email, created_at desc);
+create index if not exists notifications_story_idx on public.notifications (story_id);
+revoke all on table public.notifications from anon, authenticated;

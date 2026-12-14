@@ -44,11 +44,14 @@ export function CeritaSection() {
       } catch {
         // ignore storage errors
       }
-      fetch("/api/react", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ storyId, emoji, delta: willActivate ? 1 : -1 }),
-      })
+      authJsonHeaders()
+        .then((headers) =>
+          fetch("/api/react", {
+            method: "POST",
+            headers,
+            body: JSON.stringify({ storyId, emoji, delta: willActivate ? 1 : -1 }),
+          })
+        )
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (!data?.reactions) return;
@@ -281,7 +284,7 @@ export function CeritaSection() {
           filtered.map((st) => {
             const fb = commentFeedbacks[st.id];
             return (
-              <article key={st.id} className="surface-card p-6 flex flex-col justify-between space-y-4">
+              <article key={st.id} id={`story-${st.id}`} className="surface-card p-6 flex flex-col justify-between space-y-4">
                 <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="badge-verified">{st.category}</span>

@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabase } from "@/lib/supabase";
+import { getVerifiedEmail } from "@/lib/requireUser";
+import { notifyReaction } from "@/lib/notifications";
 import { checkRateLimit, getClientIp, isAllowedPostOrigin, readBoundedJson } from "@/lib/security";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -44,6 +46,7 @@ export async function POST(req: NextRequest) {
     if (!data) {
       return NextResponse.json({ error: "Cerita tidak ditemukan." }, { status: 404 });
     }
+    await notifyReaction(storyId, emoji, delta, await getVerifiedEmail(req));
     return NextResponse.json({ ok: true, reactions: data });
   } catch {
     return NextResponse.json({ error: "Gagal terhubung ke server." }, { status: 500 });

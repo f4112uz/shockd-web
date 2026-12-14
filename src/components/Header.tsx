@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
 import { pageToPath } from "@/lib/routes";
+import { NotificationBell } from "@/components/NotificationBell";
 import type { PageId } from "@/types/shockd";
 
 interface NavPillDef {
@@ -204,6 +205,7 @@ export function Header() {
 
             {isSignedIn && (
               <span className="inline-flex items-center gap-1.5">
+                <NotificationBell />
                 {spillUser?.username && (
                   <span
                     className="hidden sm:inline text-xs font-bold"

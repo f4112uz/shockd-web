@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabase } from "@/lib/supabase";
 import { getVerifiedEmail } from "@/lib/requireUser";
+import { notifyReply } from "@/lib/notifications";
 import { checkAndSanitizeText, stripHtmlTags } from "@/lib/antiDoxing";
 import {
   checkRateLimit,
@@ -95,6 +96,7 @@ export async function POST(req: NextRequest) {
     if (error) {
       return NextResponse.json({ error: "Gagal menyimpan balasan." }, { status: 500 });
     }
+    await notifyReply(storyId, email, alias, bodyCheck.sanitized);
     return NextResponse.json({ ok: true, comment: data });
   } catch {
     return NextResponse.json({ error: "Gagal terhubung ke server." }, { status: 500 });
