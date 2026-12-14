@@ -4,12 +4,15 @@ import React, { useState } from "react";
 import { useShockd } from "@/context/ShockdContext";
 import { authJsonHeaders } from "@/lib/authClient";
 import { detectContentRisk } from "@/data/content";
+import { DeleteOwnStoryButton, useMyStoryIds } from "@/components/DeleteOwnStoryButton";
 import type { StoryUserReactions } from "@/types/shockd";
 
 export function CeritaSection() {
-  const { lang, t, switchPage, stories, setStories, openGatedModal, setReportTarget, storyNotice, spillUser } =
+  const { lang, t, switchPage, stories, setStories, openGatedModal, setReportTarget, storyNotice, spillUser, authEmail } =
     useShockd();
   const isEn = lang === "en";
+  const myStoryIds = useMyStoryIds(authEmail, stories);
+  const removeStory = (storyId: string) => setStories((prev) => prev.filter((st) => st.id !== storyId));
 
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -295,6 +298,10 @@ export function CeritaSection() {
                       {st.role}
                     </span>
                     {!st.isPlaceholder && (
+                    <span className="flex items-center gap-3">
+                    {myStoryIds.has(st.id) && (
+                      <DeleteOwnStoryButton storyId={st.id} isEn={isEn} onDeleted={removeStory} />
+                    )}
                     <button
                       type="button"
                       onClick={() => setReportTarget({ storyId: st.id, title: st.title, targetType: "story" })}
@@ -303,6 +310,7 @@ export function CeritaSection() {
                     >
                       {isEn ? "Report Post" : "Laporkan"}
                     </button>
+                    </span>
                     )}
                   </div>
                   <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
