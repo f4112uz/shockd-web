@@ -11,6 +11,7 @@ export function TalentModal() {
     setActiveFormModal,
     spillUser,
     switchMemberAccount,
+    signOutMember,
     openGatedModal,
     setTalents,
     setTalentNotice,
@@ -154,14 +155,24 @@ export function TalentModal() {
             {isEn ? "Active account:" : "Akun aktif:"} <strong>{spillUser?.username || "@anonim"}</strong> (
             {isEn ? "private email, never shown" : "email privat, tidak ditampilkan"})
           </span>
-          <button
-            type="button"
-            onClick={() => switchMemberAccount("talent")}
-            className="underline font-bold"
-            style={{ color: "var(--green-badge-text)" }}
-          >
-            {isEn ? "Switch Account" : "Ganti Akun"}
-          </button>
+          <span className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => switchMemberAccount("talent")}
+              className="underline font-bold"
+              style={{ color: "var(--green-badge-text)" }}
+            >
+              {isEn ? "Switch Account" : "Ganti Akun"}
+            </button>
+            <button
+              type="button"
+              onClick={signOutMember}
+              className="underline font-bold"
+              style={{ color: "var(--green-badge-text)" }}
+            >
+              {isEn ? "Sign out" : "Keluar"}
+            </button>
+          </span>
         </div>
 
         <p className="text-xs" style={{ color: "var(--text-secondary)" }}>

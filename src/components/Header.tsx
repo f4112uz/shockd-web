@@ -92,7 +92,9 @@ const NAV_PILLS: NavPillDef[] = [
 ];
 
 export function Header() {
-  const { lang, toggleLang, t, theme, toggleTheme, activePage, switchPage } = useShockd();
+  const { lang, toggleLang, t, theme, toggleTheme, activePage, switchPage, spillUser, authEmail, signOutMember } =
+    useShockd();
+  const isSignedIn = Boolean(spillUser || authEmail);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNav = (e: React.MouseEvent, target: PageId) => {
@@ -199,6 +201,28 @@ export function Header() {
             >
               {t.btnGuidelines}
             </a>
+
+            {isSignedIn && (
+              <span className="inline-flex items-center gap-1.5">
+                {spillUser?.username && (
+                  <span
+                    className="hidden sm:inline text-xs font-bold"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {spillUser.username}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={signOutMember}
+                  className="btn-secondary tap-target text-xs font-bold"
+                  style={{ minHeight: "36px", padding: "0.25rem 0.65rem" }}
+                  aria-label={lang === "en" ? "Sign out" : "Keluar dari akun"}
+                >
+                  {lang === "en" ? "Sign out" : "Keluar"}
+                </button>
+              </span>
+            )}
 
             <button
               type="button"

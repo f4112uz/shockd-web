@@ -48,6 +48,7 @@ interface ShockdContextValue {
   setActiveFormModal: (target: GatedModalTarget | null) => void;
   openGatedModal: (target: GatedModalTarget) => void;
   switchMemberAccount: (fromTarget: GatedModalTarget) => void;
+  signOutMember: () => void;
   jobDetail: JobDetailModalData | null;
   setJobDetail: (detail: JobDetailModalData | null) => void;
   reportTarget: ReportTarget | null;
@@ -313,6 +314,12 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
     [clearSpillUser]
   );
 
+  const signOutMember = useCallback(() => {
+    clearSpillUser();
+    setActiveFormModal(null);
+    setSignUpTarget(null);
+  }, [clearSpillUser]);
+
   return (
     <ShockdContext.Provider
       value={{
@@ -343,6 +350,7 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
         setActiveFormModal,
         openGatedModal,
         switchMemberAccount,
+        signOutMember,
         jobDetail,
         setJobDetail,
         reportTarget,

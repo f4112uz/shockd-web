@@ -11,6 +11,7 @@ export function StoryModal() {
     setActiveFormModal,
     spillUser,
     switchMemberAccount,
+    signOutMember,
     openGatedModal,
     setStories,
     setStoryNotice,
@@ -141,14 +142,24 @@ export function StoryModal() {
             {isEn ? "Posting as" : "Posting sebagai"} <strong>{spillUser?.username || "@anonim"}</strong> (
             {isEn ? "private email, never shown" : "email privat, tidak ditampilkan"})
           </span>
-          <button
-            type="button"
-            onClick={() => switchMemberAccount("story")}
-            className="underline font-bold"
-            style={{ color: "var(--green-badge-text)" }}
-          >
-            {isEn ? "Switch Account" : "Ganti Akun"}
-          </button>
+          <span className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => switchMemberAccount("story")}
+              className="underline font-bold"
+              style={{ color: "var(--green-badge-text)" }}
+            >
+              {isEn ? "Switch Account" : "Ganti Akun"}
+            </button>
+            <button
+              type="button"
+              onClick={signOutMember}
+              className="underline font-bold"
+              style={{ color: "var(--green-badge-text)" }}
+            >
+              {isEn ? "Sign out" : "Keluar"}
+            </button>
+          </span>
         </div>
 
         <div className="surface-muted p-3 text-xs space-y-1">
