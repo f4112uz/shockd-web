@@ -129,7 +129,7 @@ export function ShockdProvider({ children }: { children: React.ReactNode }) {
       }
       if (pending) {
         if (!username) setSignUpTarget(pending);
-        else if (pending !== "comment") setActiveFormModal(pending);
+        else if (pending !== "comment" && pending !== "account") setActiveFormModal(pending);
       }
     };
 

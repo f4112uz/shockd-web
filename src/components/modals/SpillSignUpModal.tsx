@@ -57,6 +57,20 @@ export function SpillSignUpModal() {
       </>
     );
     submitLabel = isEn ? "Sign Up & Reply ->" : "Daftar & Lanjut Balas ->";
+  } else if (signUpTarget === "account") {
+    title = isEn ? "Sign Up or Sign In to shockd" : "Masuk atau Daftar ke shockd";
+    desc = isEn ? (
+      <>
+        Sign in with Google and pick an anonymous <strong>@username</strong> to share stories, reply, post referral
+        jobs and join the talent pool. Your email is never shown publicly.
+      </>
+    ) : (
+      <>
+        Masuk pakai akun Google dan buat <strong>@username</strong> anonim untuk spill cerita, membalas, titip loker
+        dan gabung bursa talent. Emailmu tidak akan pernah ditampilkan ke publik.
+      </>
+    );
+    submitLabel = isEn ? "Save Username ->" : "Simpan Username ->";
   } else if (signUpTarget === "talent") {
     title = isEn ? "Sign Up First to Join Talent Pool!" : "Daftar Dulu Biar Bisa Gabung Bursa Talent!";
     desc = isEn ? (
@@ -105,7 +119,7 @@ export function SpillSignUpModal() {
     const nextTarget = signUpTarget;
     setUsername("");
     setSignUpTarget(null);
-    if (nextTarget !== "comment") setActiveFormModal(nextTarget);
+    if (nextTarget !== "comment" && nextTarget !== "account") setActiveFormModal(nextTarget);
   };
 
   return (
